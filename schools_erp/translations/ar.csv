@@ -1,0 +1,606 @@
+Absent,❌ غائب
+Absent Student Report,📄 تقرير الطلاب الغائبين
+Academic,📚 أكاديمي
+Academic Performance Analysis,📈 تحليل الأداء الأكاديمي
+Academic Performance Summary,📋 ملخص الأداء الأكاديمي
+Academic Term,📅 الفصل الدراسي
+Academic Year,🗓️ السنة الدراسية
+Academic Year Name,🗓️ اسم السنة الدراسية
+Account,📒 الحساب
+Accounting Defaults,🏛️ الإعدادات المحاسبية الافتراضية
+Accounts,📒 الحسابات
+Achievement,🏆 إنجاز
+Active,🟢 نشط
+Activities,🎨 الأنشطة
+Activities Done,✅ الأنشطة المنجزة
+Activity,🎯 نشاط
+Activity Date,📅 تاريخ النشاط
+Activity Template,📋 قالب النشاط
+Add letterhead,✉️ إضافة ترويسة
+Address Line 1,🏠 العنوان 1
+Address Line 2,🏠 العنوان 2
+Admission,📝 القبول والتسجيل
+Admission End Date,📆 نهاية فترة القبول
+Admission Start Date,📆 بداية فترة القبول
+Admitted,✅ مقبول
+Against Invoice,🧾 مقابل فاتورة
+Age Verification document,🪪 مستند إثبات العمر
+Allow Double Lesson?,🔁 السماح بالحصة المزدوجة؟
+Alternate Number,📞 رقم بديل
+Alumni,🎓 الخريجون
+amber,🟠 كهرماني
+Amended From,🔁 معدّل من
+Amount,💰 المبلغ
+Analysis Report,📊 تقرير التحليل
+Annual Performance Comparison,📅 مقارنة الأداء السنوي
+Application Fee,💰 رسم التقديم
+Area of Specialisation,🎯 مجال التخصص
+Article,📰 مقال تعليمي
+Assessment,📝 التقييم
+Assessment Criteria,📏 معيار التقييم
+Assessment Criteria Group,📐 مجموعة معايير التقييم
+Assessment Group,👥 مجموعة التقييم
+Assessment Group Analysis,📊 تحليل مجموعة التقييم
+Assessment Group Name,👥 اسم مجموعة التقييم
+Assessment Name,📝 اسم التقييم
+Assessment Plan,🗒️ خطة التقييم
+Assessment Plan Details,🗒️ تفاصيل خطة التقييم
+Assessment Plan Status,📄 حالة خطط التقييم
+Assessment Plan Tool,🛠️ أداة خطط التقييم
+Assessment Result,🏅 نتيجة التقييم
+Assessment Result Tool,🧮 أداة نتائج التقييم
+Assessment Terms,📑 بنود التقييم
+Attendance,✅ الحضور
+Attendance Based On,🎯 أساس تسجيل الحضور
+Attendance Based on Course Schedule,🗓️ الحضور حسب جدول المقرر
+Attendance Freeze Date,🔒 تاريخ تجميد الحضور
+Attended Meetings,🗓️ الاجتماعات التي حُضرت
+Attended School Before,🏫 هل سبق له الالتحاق بمدرسة؟
+Author,✍️ الكاتب
+Auto Enroll Students Yearly,🔁 التحاق الطلاب تلقائياً كل سنة
+Autocreate Academic Year,🆕 إنشاء السنة الدراسية تلقائياً
+Automated Program Enrollment Tool,🤖 أداة الالتحاق الآلية
+Average Performance per Stream,📊 متوسط الأداء حسب الشعبة
+Average Performance per Stream Chart,📉 مخطط متوسط الأداء حسب الشعبة
+AVG Score,📊 متوسط الدرجات
+Balance Sheet,📄 الميزانية العمومية
+Bank Account,🏦 الحساب البنكي
+Based On,📌 على أساس
+Batch,🔖 الدفعة
+Batch Name,🔖 اسم الدفعة
+Begin typing for results.,⌨️ ابدأ الكتابة لعرض النتائج…
+Blood Group,🩸 فصيلة الدم
+BMI,⚖️ مؤشر كتلة الجسم
+Boarding Student,🛏️ طالب داخلي (سكن)
+Break,☕ وقت الاستراحة
+Break Name,☕ اسم الاستراحة
+Breaks,☕ فترات الاستراحة
+"By default, a new User is created for every new Student. If enabled, no new User will be created when a new Student is created.",👤 افتراضياً يُنشأ مستخدم جديد لكل طالب جديد، وعند التفعيل لا يُنشأ مستخدم عند إضافة طالب جديد.
+"By default, Sales Invoice will be created against Program Enrollment / Fee Schedule.",🧾 افتراضياً تُنشأ فاتورة مبيعات من الالتحاق بالبرنامج أو جدول الرسوم.
+"By default, the Sales Invoice Created will be in Draft Mode. If enabled, the Sales Invoice will be submitted once created.",📝 افتراضياً تُنشأ فاتورة المبيعات في حالة مسودة، وعند التفعيل تُرحَّل الفاتورة فور إنشائها.
+"By default, the Sales Invoice's  Posting Date will be equal to Fee Schedule's Posting Date. If disabled then Sales Invoice's Posting Date will be today's date.",📅 افتراضياً يكون تاريخ ترحيل فاتورة المبيعات مثل تاريخ ترحيل جدول الرسوم، وعند الإيقاف يكون تاريخ الترحيل هو تاريخ اليوم.
+"By default, the Sales Order Created will be in Draft Mode. If enabled, the Sales Order will be submitted once created.",📝 افتراضياً يُنشأ أمر البيع في حالة مسودة، وعند التفعيل يُرحَّل أمر البيع فور إنشائه.
+"By default, the Sales Order's  Transaction Date will be equal to Fee Schedule's Transaction Date. If disabled then Sales Order's Transaction Date will be today's date.",📅 افتراضياً يكون تاريخ حركة أمر البيع مثل تاريخ حركة جدول الرسوم، وعند الإيقاف يكون التاريخ هو تاريخ اليوم.
+Cancel,🚫 إلغاء
+Cancelled,🚫 ملغي
+Career Path,🧭 المسار المهني
+Case History,📋 تاريخ الحالة
+Case Management,🗂️ إدارة الحالة
+Category,🏷️ الفئة
+Certification,📜 الشهادة
+Check this if the Student is residing at the Institute's Hostel.,🛏️ فعّل هذا الخيار إذا كان الطالب مقيماً في السكن الداخلي للمؤسسة.
+Check this to mark the student as present in case the student is not attending the institute to participate or represent the institute in any event.,✅ فعّل هذا الخيار لتسجيل الطالب حاضراً إذا كان غائباً للمشاركة أو تمثيل المؤسسة في أي فعالية.
+City,🏙️ المدينة
+Class,🏫 الصف
+Class Schedule Color,🎨 لون جدول الحصص
+Class Teacher,👩‍🏫 معلم الصف
+Closed,🔒 مغلق
+Club,🎭 النادي
+Cohort,👥 الدفعة
+Comment,💬 ملاحظة
+Comments,💬 الملاحظات
+Company,🏢 الشركة
+Complete,✅ مكتمل
+Completed,🏁 مكتمل
+Components,🧮 مكوّنات الرسوم
+Conditions,📋 الشروط
+Connections,🔗 روابط
+Content,📄 المحتوى
+Content Type,🗂️ نوع المحتوى
+Cool,😎 رائع
+Correct,✅ صحيح
+Cost Center,🏷️ مركز التكلفة
+Country,🌍 الدولة
+Course,📘 المقرر الدراسي
+Course Activity,🧩 نشاط المقرر
+Course Code,🔢 رمز المقرر
+Course End Date,📅 نهاية المقرر
+Course Enrollment,✍️ تسجيل الطالب في المقرر
+Course Name,📘 اسم المقرر
+Course Schedule,🕒 جدول المقرر
+Course Scheduling Tool,🗓️ أداة جدولة المقررات
+Course Start Date,📅 بداية المقرر
+Course wise Assessment Report,📄 تقرير التقييم حسب المقرر
+Courses,📘 المقررات
+Create New Student Id,🆕 إنشاء رقم طالب جديد
+Create New Teacher Id,🆕 إنشاء رقم معلم جديد
+Create Sales Order instead of Sales Invoice,🧾 إنشاء أمر بيع بدل فاتورة مبيعات
+Currency,💱 العملة
+Current Academic Term,📅 الفصل الدراسي الحالي
+Current Academic Year,🗓️ السنة الدراسية الحالية
+Current Class,🏫 الصف الحالي
+Current Country,🌍 الدولة الحالية
+Current Eduction/Employment Status,🎓 الحالة التعليمية أو الوظيفية الحالية
+Current Stream,🧭 الشعبة الحالية
+Customer,👤 العميل
+Customer Details,👤 تفاصيل العميل
+cyan,🔵 سماوي
+Daily,📅 يومي
+Dashboard,📊 لوحة التحكم
+Date,📅 التاريخ
+Date & Time,🕒 التاريخ والوقت
+Date of Birth,🎂 تاريخ الميلاد
+Date of Leaving,📅 تاريخ المغادرة
+Day,📆 اليوم
+Days HTML,📅 أيام الأسبوع
+Default Duration,⏳ المدة الافتراضية
+Default Grading Scale,🎯 مقياس الدرجات الافتراضي
+Default Maximum Lessons Per Day,🔢 أقصى دروس يومياً
+Default Maximum Lessons Per Week,🔢 أقصى دروس أسبوعياً
+Default Room,🚪 القاعة الافتراضية
+Default Time Slot,⏰ الفترة الافتراضية
+Delete,🗑️ حذف
+Department,🏛️ القسم
+Departmental Analysis Report,🏛️ تقرير تحليل الأقسام
+Description,📝 الوصف
+Designation,💼 المسمى الوظيفي
+Details,📝 التفاصيل
+Disabled,⚪ معطّل
+Discount(%),🏷️ الخصم (%)
+Discussed School Topics,💬 الموضوعات المدرسية المناقشة
+Discussions,💬 المناقشات
+Divorced/separated,💔 منفصل / مطلّق
+Double Lesson Per Week,🔁 حصص مزدوجة أسبوعياً
+Draft,📝 مسودة
+Due Date,📅 تاريخ الاستحقاق
+Duration,⏳ المدة
+Edit,✏️ تعديل
+Education,🎓 التعليم
+Education Level,🎓 المستوى التعليمي
+Education Settings,⚙️ إعدادات التعليم
+Eligibility and Details,✅ الأهلية والبيانات
+Email,📧 البريد الإلكتروني
+Email Address,📧 عنوان البريد الإلكتروني
+Employed,💼 موظف
+Employee,🧑‍💼 الموظف
+Enable Admission Application,📝 تفعيل تقديم طلب القبول
+Enabled,🟢 مفعّل
+Encouraged Education,🎓 تشجيع التعليم
+End Time,⏰ وقت النهاية
+Engagement Type,🤝 نوع المشاركة
+Enhanced Absent Student,📄 تقرير الطلاب الغائبين المحسّن
+Enhanced Final Assessment Grades,🏅 الدرجات النهائية المحسّنة
+Enhanced Program Enrollment Tool,🛠️ أداة الالتحاق المحسّنة
+Enhanced Student Attendance Tool,🛠️ أداة الحضور المحسّنة
+Enroll Students,📋 تسجيل الطلاب
+Enrolled courses,📚 المقررات المسجّلة
+Enrollment,📝 الالتحاق
+Enrollment Date,📅 تاريخ الالتحاق
+Enrollment Details,📋 تفاصيل الالتحاق
+Enter 0 to waive limit,🔢 أدخل 0 لإلغاء الحد.
+Entrepreneur,🚀 رائد أعمال
+Ethnicity,🌍 الأصل / العرق
+Evaluate,🧮 التقييم
+Event,📅 الفعالية
+Event Participation,🎟️ المشاركة في الفعالية
+Exam Type,🗂️ نوع الامتحان
+Exam Type Name,🗂️ اسم نوع الامتحان
+Examiner,📝 الممتحن
+Examiner Name,📝 اسم الممتحن
+Exit,🚪 خروج
+Export,📤 تصدير
+Extra Curricular Activity,🎨 نشاط لاصفي
+Failed,❌ راسب
+Failed Count,❌ عدد الرسوب
+Failure Description,⚠️ وصف الفشل
+Father,👨 الأب
+Fee Breakup (each student),🧮 تفصيل الرسوم (لكل طالب)
+Fee Category,🏷️ فئة الرسم
+Fee Schedule,🧾 جدول الرسوم
+Fee Structure,🏗️ هيكل الرسوم
+Feedback/Outcomes,📝 الملاحظات والنتائج
+Fees,💵 الرسوم
+Filter,🔎 تصفية
+Final Assessment Grades,📄 الدرجات النهائية
+First Name,👤 الاسم الأول
+Fiscal Year,📅 السنة المالية
+"For Batch based Student Group, the Student Batch will be validated for every Student from the Program Enrollment.",🔍 في مجموعة الطلاب المبنية على الدفعة، يتم التحقق من دفعة كل طالب من الالتحاق بالبرنامج.
+"For Course based Student Group, the Course will be validated for every Student from the enrolled Courses in Program Enrollment.",🔍 في مجموعة الطلاب المبنية على المقرر، يتم التحقق من مقرر كل طالب من المقررات المسجّلة في الالتحاق بالبرنامج.
+Frequency,🔁 التكرار
+Frequency Per Week,🔁 التكرار الأسبوعي
+From Date,📅 من تاريخ
+From Time,⏰ من الساعة
+Full Name,🪪 الاسم الكامل
+Gateway Settings,🔹 إعدادات البوابة
+Gender,⚧ الجنس
+General Ledger,📄 دفتر الأستاذ العام
+Get Courses,📥 جلب المقررات
+Get Outstanding Orders,📥 جلب الأوامر المعلّقة
+Get Students,👥 جلب الطلاب
+Get Students From,📥 جلب الطلاب من
+Grade,🏅 الصف / الدرجة
+Grade Code,🔤 رمز الدرجة
+Grade Description,📝 وصف الدرجة
+Grading Basis,📊 أساس التقييم
+Grading Scale,🎯 مقياس الدرجات
+Grading Scale Intervals,📊 فترات مقياس الدرجات
+Grading Scale Name,🎯 اسم مقياس الدرجات
+Graduated?,🎓 هل تخرّج؟
+Graduation Year,🎓 سنة التخرج
+Grand Total,💰 الإجمالي الكلي
+Graph,📊 رسم بياني
+Group Based On,🎯 أساس تكوين المجموعة
+Group Based on,🎯 أساس تكوين المجموعة
+Group Roll Number,🔢 الرقم التسلسلي في المجموعة
+Group Session,👥 جلسة جماعية
+Guardian,👪 ولي الأمر
+Guardian Details,👪 بيانات ولي الأمر
+Guardian Interests,❤️ اهتمامات ولي الأمر
+Guardian Name,👪 اسم ولي الأمر
+Guardian Of,👨‍👩‍👦 ولي أمر الطالب
+Guardian/parents Details,👪 بيانات أولياء الأمور
+Guardians,👪 أولياء الأمور
+Half Day,🌗 نصف يوم
+Health History,🩺 السجل الصحي
+Height(cm),📏 الطول (سم)
+Helped with Homework,📚 المساعدة في الواجبات
+High School,🏫 المرحلة الثانوية
+Higher Education,🎓 تعليم عالٍ
+Higher Eduction,🎓 التعليم العالي
+House Name,🏠 اسم البيت
+"If disabled, the attendance will be marked on Student Group Basis for that particular date.",🗓️ عند الإيقاف يُسجَّل الحضور حسب مجموعة الطلاب في ذلك التاريخ.
+If enabled Sales Order will be created,🧾 عند التفعيل يُنشأ أمر بيع من الالتحاق بالبرنامج.
+"If enabled, field Academic Term will be Mandatory in Program Enrollment Tool.",📌 عند التفعيل يصبح حقل الفصل الدراسي إلزامياً في أداة الالتحاق بالبرامج.
+"If enabled, the attendance will be marked on Course Schedule basis and will be mandatory.",🗓️ عند التفعيل يُسجَّل الحضور حسب جدول المقرر ويكون إلزامياً.
+Illness or poor health,🤒 مرض أو اعتلال صحي
+Image,🖼️ الصورة
+Import,📥 استيراد
+Income Account,📒 حساب الإيراد
+Individual,👤 فردي
+Individual Session,👤 جلسة فردية
+Institution,🏫 المؤسسة
+Institution Name,🏫 اسم المؤسسة
+Instructor,👨‍🏫 المعلم
+Instructor Log,📔 سجل المعلم
+Instructor Name,👨‍🏫 اسم المعلم
+Instructor Records to be created by,👤 إنشاء سجلات المعلم بواسطة
+Instructors,👨‍🏫 المعلمون
+Intervals,📏 فترات الدرجات
+Interviewer Name,🗣️ اسم المقابل
+Invoice Created,🧾 فاتورة منشأة
+Invoice Pending,⏳ فاتورة معلّقة
+Is Class Teacher,👩‍🏫 معلم الصف؟
+Is Correct,✅ إجابة صحيحة؟
+Is Double Period,🔁 حصة مزدوجة
+Is Time-Bound,⏳ محدّد بوقت؟
+Item,📦 الصنف
+Item Group,🗂️ مجموعة الأصناف
+Item Price,🏷️ سعر الصنف
+Joining Date,📅 تاريخ الالتحاق
+Journal Entry,📝 قيد يومية
+Last Name,👤 اسم العائلة
+Late,⏰ متأخر
+Latest Attempt,🕒 آخر محاولة
+Latest Highest Score,🏅 أعلى درجة أخيرة
+Leave Application,🌴 طلب إجازة
+Leave blank if you make students groups per year,📅 اتركه فارغاً إذا كنت تنشئ مجموعات الطلاب سنوياً.
+Leave unchecked if you don't want to consider batch while making course based groups.,🔀 اتركه غير محدد إذا لم ترغب في مراعاة الدفعة عند إنشاء مجموعات مبنية على المقرر.
+Leaving Certificate Number,📜 رقم شهادة المغادرة
+Ledger Entries will be created against the company mentioned here.,🏢 تُنشأ القيود المحاسبية على الشركة المذكورة هنا.
+Lesson Ends,⏰ نهاية الحصة
+Lesson Starts,⏰ بداية الحصة
+Letter Head,✉️ ترويسة الخطابات
+Location,📍 الموقع
+Make Academic Term Mandatory,📌 جعل الفصل الدراسي إلزامياً
+Mark as Present,✅ التسجيل كحاضر
+Masters,📚 البيانات الأساسية
+Max Attempts,🔁 أقصى عدد محاولات
+Max Period Per Day,🔢 أقصى حصص في اليوم
+Max Period Per Week,🔢 أقصى حصص في الأسبوع
+Max Strength,👥 الحد الأقصى للطلاب
+Maximum Age,📈 الحد الأقصى للعمر
+Maximum Assessment Score,🔝 الدرجة العظمى للتقييم
+Maximum Score,🔝 الدرجة العظمى
+Mental Well-Being,🧠 الرفاه النفسي
+Mentee,🧑‍🎓 المتلقي
+Mentor,🤝 المرشد الطلابي
+Mentor Type,🤝 نوع الإرشاد
+Mentors,🤝 المرشدون
+Mentors' Name / Organisation,🤝 اسم المرشد أو المؤسسة
+Mentorship Activity,🧑‍🏫 نشاط إرشادي
+Mentorship Activity Template,📋 قالب نشاط إرشادي
+Mentorship Participation,🤝 المشاركة الإرشادية
+Middle Name,👤 الاسم الأوسط
+Minimum Age,📉 الحد الأدنى للعمر
+Mobile,📱 الجوال
+Mobile Number,📱 رقم الجوال
+Mode of Payment,💳 طريقة الدفع
+Monthly,🗓️ شهري
+Most Improved Students,🌟 الطلاب الأكثر تحسناً
+Mother,👩 الأم
+MUAC,📐 محيط منتصف الذراع
+Multiple Correct Answer,🔢 إجابات صحيحة متعددة
+Naming Series (for Student Applicant),🔢 سلسلة الترقيم (لمتقدم التسجيل)
+Nationality,🌍 الجنسية
+New,➕ جديد
+New Academic Term,📅 الفصل الدراسي الجديد
+New Academic Year,🗓️ السنة الدراسية الجديدة
+New Class,🏫 الصف الجديد
+New Department,🏛️ القسم الجديد
+New Program,➕ برنامج جديد
+New School,🏫 المدرسة الجديدة
+New Stream,🧭 الشعبة الجديدة
+New Student Batch,🔖 الدفعة الجديدة
+New Student ID,🆔 رقم الطالب الجديد
+New Teacher ID,🆔 رقم المعلم الجديد
+Next Steps,➡️ الخطوات التالية
+No Students Trained,🚫 عدد الطلاب غير المدربين
+No. of Meetings Attended by Parents,🗓️ عدد الاجتماعات التي حضرها أولياء الأمور
+Not Participating,⚪ غير مشارك
+Occupation,💼 المهنة
+On Leave,🌴 في إجازة
+Open,🔓 مفتوح
+Option,🔘 الخيار
+Order Created,📦 أمر منشأ
+Order ID,🆔 رقم الطلب
+Order Pending,⏳ أمر معلّق
+Organistion,🏢 مؤسسة
+Other(Reason for leaving),📝 أسباب أخرى للمغادرة
+Outstanding Amount,💸 المبلغ المتبقي
+Outstanding Balance,💸 الرصيد المتبقي
+Paid,🟢 مدفوع
+Paid Amount After Tax,💵 المبلغ المدفوع بعد الضريبة
+Paid Amount After Tax (Company Currency),💵 المبلغ المدفوع بعد الضريبة (بعملة الشركة)
+Paid From Account Type,📤 نوع الحساب المدفوع منه
+Paid To Account Type,📥 نوع الحساب المدفوع إليه
+Parent,👪 ولي الأمر
+Parent Assessment Group,📚 مجموعة التقييم الأم
+Parent Name,👤 اسم ولي الأمر
+Parental Engagement,👨‍👩‍👦 تواصل أولياء الأمور
+Partial,🟡 جزئي
+Participation,🤝 المشاركة
+Party,👤 الطرف
+Party Name,👤 اسم الطرف
+Party Type,🗂️ نوع الطرف
+Passing Score,✅ درجة النجاح
+Payment Entry,💳 سند دفع/قبض
+Payment ID,🆔 رقم الدفعة
+Payment Record,🧾 سجل الدفع
+Payment Terms Template,📆 قالب شروط السداد
+Period,⏰ الحصة
+Personal and social reasons,👨‍👩‍👦 أسباب شخصية واجتماعية
+Personal Details,🧾 البيانات الشخصية
+Phone Number,📞 رقم الهاتف
+Pincode,📮 الرمز البريدي
+pink,🌸 وردي
+Place of Work,🏢 مكان العمل
+Portal Settings,🌐 إعدادات البوابة
+POSA Client Request ID,🆔 رقم طلب العميل POSA
+Posting Date,📅 تاريخ الترحيل
+Posting Time,⏰ وقت الترحيل
+Preferred Days,📅 الأيام المفضلة
+Present,✅ حاضر
+Previous School Name,🏫 اسم المدرسة السابقة
+Previously Applied to KSG/MSG,📄 سبق التقديم إلى KSG/MSG
+Price List,💲 قائمة الأسعار
+Primary,🎒 التعليم الأساسي
+Print,🖨️ طباعة
+Print Format,🖨️ نموذج الطباعة
+Profit and Loss Statement,📄 قائمة الأرباح والخسائر
+Program,🎓 البرنامج الدراسي
+Program Abbreviation,🔤 اختصار البرنامج
+Program Enrollment,📋 الالتحاق بالبرنامج
+Program Enrollment Tool,🛠️ أداة الالتحاق بالبرامج
+Program Name,🎓 اسم البرنامج
+Program wise Fee Collection,📄 التحصيل حسب البرنامج
+Promotion Rules Engine,⚙️ محرك قواعد الترقية
+Purchase Invoice,🧾 فاتورة مشتريات
+Purchase Order,📋 أمر شراء
+Purchase Receipt,📥 استلام مشتريات
+Question,❓ سؤال
+Question Link,🔗 رابط السؤال
+Quiz,🧠 اختبار قصير
+Quiz Activity,🎮 نشاط اختبار
+Quiz Configuration,⚙️ إعدادات الاختبار
+Rarely,🔸 نادراً
+Razorpay Data,💳 بيانات Razorpay
+Razorpay Key,🔑 مفتاح Razorpay
+Razorpay Secret,🔒 كلمة سر Razorpay
+Re-allocate Leaves,🔄 إعادة توزيع الإجازات
+Reason,📝 السبب
+Reason For Exiting,📝 سبب الخروج
+Reason For Leaving,📝 سبب المغادرة
+Receivable Account,📒 الحساب المدين
+Received Amount After Tax,💰 المبلغ المستلم بعد الضريبة
+Received Amount After Tax (Company Currency),💰 المبلغ المستلم بعد الضريبة (بعملة الشركة)
+Reconcile on Advance Payment Date,🔗 التسوية بتاريخ الدفعة المقدمة
+Relations,🤝 العلاقات
+Relocation,🚚 انتقال السكن
+Report,📄 تقرير
+Report Card,📄 كشف الدرجات
+Report Settings,⚙️ إعدادات التقرير
+Reports,📊 التقارير
+Reschedule,🔄 إعادة الجدولة
+Result,📊 النتيجة
+Result HTML,📄 عرض النتيجة
+Role,🔑 الدور
+Room,🚪 القاعة الدراسية
+Room Name,🚪 اسم القاعة
+Room Number,🔢 رقم القاعة
+Sales Invoice,🧾 فاتورة مبيعات
+Sales Invoice Posting Date should be same as Fee Schedule Posting Date,📅 تاريخ ترحيل فاتورة المبيعات مثل تاريخ ترحيل جدول الرسوم
+Sales Order,📋 أمر مبيع
+Sales Order Posting Date should be same as Fee Schedule Posting Date,📅 تاريخ ترحيل أمر البيع مثل تاريخ ترحيل جدول الرسوم
+Satisfaction,😊 رضا أولياء الأمور
+Satisfaction Report,😊 تقرير رضا أولياء الأمور
+Satisfaction Scores,😊 درجات الرضا
+Save,💾 حفظ
+Saved Count,💾 عدد المحفوظ
+Schedule,🗓️ الجدولة
+Schedule Date,📅 تاريخ الجدول
+Scheduled Count,📅 عدد المجدول
+School,🏫 المدرسة
+School / College Logo,🖼️ شعار المدرسة / الكلية
+School / College Name Abbreviation,🔤 اختصار اسم المدرسة / الكلية
+School Fees Disctibution,💰 توزيع رسوم المدرسة
+School House,🏠 بيت الطلاب
+School Timetable,🗓️ الجدول الدراسي
+Score,🏅 الدرجة
+Score out of 100,💯 الدرجة من 100.
+Search,🔍 بحث
+Seating Capacity,🪑 السعة المقعدية
+Section,🔢 الشعبة
+Selected Option,🔘 الخيار المحدد
+Send Payment Request,✉️ إرسال طلب دفع
+Send Payment Request Email,✉️ إرسال بريد طلب الدفع
+Separate course based Group for every Batch,🔀 مجموعة مستقلة لكل دفعة حسب المقرر
+Session,⏱️ الحصة الدراسية
+Session Type,🗂️ نوع الحصة
+Set 0 for no limit,0️⃣ اجعلها 0 لعدم التحديد.
+Settings,⚙️ الإعدادات
+Shift,🕐 الفترة
+Shofco ID,🆔 رقم Shofco
+SHOFCO Sponsership Beneficiary,🎗️ مستفيد من منحة SHOFCO
+Show Marks,🏅 إظهار الدرجات
+Sibling,👨‍👩‍👦 الأخ/الأخت
+Sibling Details,👦 بيانات الأشقاء
+Siblings,👨‍👩‍👦 الأخوة والأخوات
+Signature,✍️ التوقيع
+Single Correct Answer,1️⃣ إجابة صحيحة واحدة
+Skip User creation for new Student,🚫 تخطي إنشاء مستخدم للطالب الجديد
+Slot & Breaks,⏰ الفترات والاستراحات
+Source Exchange Rate,💱 سعر صرف المصدر
+Sponser,🤝 الراعي
+Start Time,⏰ وقت البداية
+State,🗺️ المحافظة
+Status,🚦 الحالة
+Stock Balance,📄 أرصدة المخزون
+Stock Entry,📥 حركة مخزنية
+Stock Ledger,📄 حركة المخزون
+Stock Reconciliation,⚖️ تسوية المخزون
+Stream,🧭 الشعبة الدراسية
+Stream Assignments,🧭 توزيع الشعب
+Stream Name,🧭 اسم الشعبة
+Stream Wise Performance,📈 الأداء حسب الشعب
+Student,🎒 الطالب
+Student Admission,📝 قبول الطالب
+Student and Guardian Contact Details,📄 بيانات التواصل مع الطلاب وأولياء الأمور
+Student Applicant,🧑‍💼 متقدم للتسجيل
+Student Attendance,✅ حضور الطالب
+Student Attendance Tool,🛠️ أداة تسجيل الحضور
+Student Attended,✅ الطالب الحاضر
+Student Batch,🔖 دفعة الطلاب
+Student Batch Name,🔖 اسم الدفعة
+Student Batch-Wise Attendance,📄 حضور الطلاب حسب الدفعة
+Student Category,🏷️ تصنيف الطالب
+Student Data,🎒 بيانات الطالب
+Student Details,🎒 بيانات الطالب
+Student Email,📧 بريد الطالب
+Student Email Address,📧 البريد الإلكتروني للطالب
+Student Fee Collection,📄 تحصيل رسوم الطلاب
+Student Group,👥 مجموعة الطلاب
+Student Group Creation Tool,🛠️ أداة إنشاء مجموعات الطلاب
+Student Group Name,👥 اسم مجموعة الطلاب
+Student ID,🔢 رقم الطالب
+Student ID Series,🔢 سلسلة أرقام الطلاب
+Student In Attendance,✅ الطالب الحاضر
+Student Language,🗣️ لغة الطالب
+Student Leave Application,🌴 طلب إجازة طالب
+Student Log,📔 سجل متابعة الطالب
+Student Mobile Number,📱 جوال الطالب
+Student Monthly Attendance Sheet,📄 كشف الحضور الشهري للطلاب
+Student Name,🎒 اسم الطالب
+Student Overview,🎓 نظرة عامة على الطالب
+Student Report Generation Tool,🖨️ أداة إصدار تقارير الطلاب
+Student Transfer,🔀 نقل طالب
+Student Transfer Details,🔀 تفاصيل نقل الطالب
+Students,🎒 الطلاب
+Students HTML,👥 عرض الطلاب
+Studying,📚 يدرس
+Studying in Same Institute,🏫 يدرس في نفس المؤسسة
+Sub Topic,📑 الموضوع الفرعي
+Subject,📚 المادة
+Subject Group,📚 مجموعة مواد
+Subject Name,📘 اسم المادة
+Subject Rules,📏 قواعد المواد
+Subject Scheduling Tool,🗓️ أداة جدولة المواد
+Subject Stream Assignment,🧭 توزيع الشعب
+Subjects,📚 المواد
+Submit,✅ اعتماد
+Submit Sales Invoice from Program Enrollment / Fee Schedule,✅ ترحيل فاتورة المبيعات من الالتحاق بالبرنامج / جدول الرسوم
+Submit Sales Order from Program Enrollment / Fee Schedule,✅ ترحيل أمر البيع من الالتحاق بالبرنامج / جدول الرسوم
+Submitted,✅ معتمد
+Supervisor,🧑‍💼 المشرف
+Supervisor Name,🧑‍💼 اسم المشرف
+Supplier,🚚 المورد
+System Settings,⚙️ إعدادات النظام
+Target Exchange Rate,💱 سعر الصرف المستهدف
+Teacher,👨‍🏫 المعلم
+Teacher Name,👨‍🏫 اسم المعلم
+Teacher Preference,⭐ تفضيلات المعلم
+Teacher Transfer,🔄 نقل معلم
+Teacher Transfer Details,🔀 تفاصيل نقل المعلم
+Teachers,👨‍🏫 المعلمون
+Teachers Comment,💬 ملاحظة المعلم
+Teachers Preference,⭐ تفضيلات المعلمين
+Teaching Rooms,🚪 قاعات التدريس
+teal,🟩 أخضر مزرق
+Term,📅 الفصل الدراسي
+Term End Date,📅 نهاية الفصل
+Term Name,📅 اسم الفصل الدراسي
+Term Start Date,📅 بداية الفصل
+Terms and Conditions,📄 الشروط والأحكام
+Time Slots,⏰ الفترات الزمنية
+Time Taken,⏱️ الوقت المستغرق
+Timetable Generation Result,📤 نتيجة توليد الجدول
+Timetable Generator,🗓️ مولّد الجدول الدراسي
+Title,🏷️ العنوان
+To Date,📅 إلى تاريخ
+To Time,⏰ إلى الساعة
+Tools,🛠️ الأدوات
+Topic,📑 الموضوع
+Topic Content,📚 محتوى الموضوع
+Topic Name,📑 اسم الموضوع
+Topic of Discussion,💬 موضوع النقاش
+Topics,📑 الموضوعات
+Total Amount,💰 المبلغ الإجمالي
+Total Amount per Student,💰 الإجمالي لكل طالب
+Total Parents Teacher Meeting,🗓️ عدد اجتماعات أولياء الأمور
+Total Score,🏅 مجموع الدرجات
+Total Students,👥 إجمالي الطلاب
+Total Subjects,📚 إجمالي المواد
+Transfer Date,📅 تاريخ النقل
+Trial Balance,📄 ميزان المراجعة
+Type,🗂️ النوع
+Unemployed,⛔ غير موظف
+Unpaid,🔴 غير مدفوع
+Unscheduled Count,⏳ عدد غير المجدول
+Unscheduled Subjects,⏳ المواد غير المجدولة
+UOM,📐 وحدة القياس
+User,👤 المستخدم
+Validate Batch for Students in Student Group,🔍 التحقق من الدفعة لطلاب مجموعة الطلاب
+Validate Enrolled Course for Students in Student Group,🔍 التحقق من المقرر المسجّل لطلاب مجموعة الطلاب
+Violation of contract /parent hand book,📕 مخالفة العقد / دليل ولي الأمر
+Violation of school rules by the child leading to expulsion,🚫 مخالفة الطالب لقواعد المدرسة المؤدية إلى الفصل
+violet,🟣 بنفسجي
+Warehouse,🏬 المخزن
+Weekly,📅 أسبوعي
+Weight(kg),⚖️ الوزن (كجم)
+Weightage,⚖️ الوزن النسبي
+Work Address,🏢 عنوان العمل
+Wrong,❌ خطأ
+Year,📅 السنة
+Year End Date,📅 نهاية السنة
+Year of Previous Application,📅 سنة التقديم السابقة
+Year Start Date,📅 بداية السنة
+Yearly Report,📄 التقرير السنوي

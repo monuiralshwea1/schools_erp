@@ -1,0 +1,371 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"sp0016\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\u2699\ufe0f \u0627\u0644\u0628\u062f\u0621 \u0648\u0627\u0644\u062a\u0647\u064a\u0626\u0629</b>\"}}, {\"id\": \"sp0017\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\u26a1 \u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0633\u0631\u064a\u0639\u0629</b>\"}}, {\"id\": \"sp0018\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\uddd3\ufe0f \u0633\u0646\u0629 \u062f\u0631\u0627\u0633\u064a\u0629 \u062c\u062f\u064a\u062f\u0629\"}}, {\"id\": \"sp0019\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\udcc5 \u0641\u0635\u0644 \u062f\u0631\u0627\u0633\u064a \u062c\u062f\u064a\u062f\"}}, {\"id\": \"sp0020\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83c\udf93 \u0628\u0631\u0646\u0627\u0645\u062c \u062f\u0631\u0627\u0633\u064a \u062c\u062f\u064a\u062f\"}}, {\"id\": \"sp0021\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\udcd8 \u0645\u0642\u0631\u0631 \u062c\u062f\u064a\u062f\"}}, {\"id\": \"sp0022\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\udeaa \u0642\u0627\u0639\u0629 \u062c\u062f\u064a\u062f\u0629\"}}, {\"id\": \"sp0023\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\u2699\ufe0f \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645\"}}, {\"id\": \"sp0024\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sp0025\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\ud83d\uddc2 \u0628\u0637\u0627\u0642\u0627\u062a \u0627\u0644\u0639\u0645\u0644</b>\"}}, {\"id\": \"sp0026\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"1\ufe0f\u20e3 \u0627\u0644\u0633\u0646\u0629 \u0648\u0627\u0644\u0641\u0635\u0648\u0644\"}}, {\"id\": \"sp0027\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"2\ufe0f\u20e3 \u0627\u0644\u0628\u0631\u0627\u0645\u062c \u0648\u0627\u0644\u0645\u0642\u0631\u0631\u0627\u062a\"}}, {\"id\": \"sp0028\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"3\ufe0f\u20e3 \u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a \u0648\u0627\u0644\u0645\u0642\u0627\u064a\u064a\u0633\"}}, {\"id\": \"sp0029\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"4\ufe0f\u20e3 \u0627\u0644\u0645\u0628\u0646\u0649 \u0648\u0627\u0644\u0645\u0631\u0627\u0641\u0642\"}}, {\"id\": \"sp0030\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"5\ufe0f\u20e3 \u0627\u0644\u0645\u0624\u0633\u0633\u0629 \u0648\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a\"}}, {\"id\": \"sp0031\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"6\ufe0f\u20e3 \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u0648\u0646\"}}]",
+ "creation": "2026-12-02 22:12:58.206247",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "settings",
+ "idx": 0,
+ "indicator_color": "orange",
+ "is_hidden": 0,
+ "label": "\u2699\ufe0f \u0627\u0644\u0628\u062f\u0621 \u0648\u0627\u0644\u062a\u0647\u064a\u0626\u0629",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "1\ufe0f\u20e3 \u0627\u0644\u0633\u0646\u0629 \u0648\u0627\u0644\u0641\u0635\u0648\u0644",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\uddd3\ufe0f \u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u062f\u0631\u0627\u0633\u064a\u0629",
+   "link_count": 0,
+   "link_to": "Academic Year",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc5 \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062f\u0631\u0627\u0633\u064a",
+   "link_count": 0,
+   "link_to": "Academic Term",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "2\ufe0f\u20e3 \u0627\u0644\u0628\u0631\u0627\u0645\u062c \u0648\u0627\u0644\u0645\u0642\u0631\u0631\u0627\u062a",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udf93 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u062f\u0631\u0627\u0633\u064a",
+   "link_count": 0,
+   "link_to": "Program",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcd8 \u0627\u0644\u0645\u0642\u0631\u0631 \u0627\u0644\u062f\u0631\u0627\u0633\u064a",
+   "link_count": 0,
+   "link_to": "Course",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcd1 \u0627\u0644\u0645\u0648\u0636\u0648\u0639",
+   "link_count": 0,
+   "link_to": "Topic",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcda \u0645\u062c\u0645\u0648\u0639\u0629 \u0645\u0648\u0627\u062f",
+   "link_count": 0,
+   "link_to": "Subject Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "3\ufe0f\u20e3 \u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a \u0648\u0627\u0644\u0645\u0642\u0627\u064a\u064a\u0633",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udff7\ufe0f \u062a\u0635\u0646\u064a\u0641 \u0627\u0644\u0637\u0627\u0644\u0628",
+   "link_count": 0,
+   "link_to": "Student Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udd16 \u0627\u0633\u0645 \u0627\u0644\u062f\u0641\u0639\u0629",
+   "link_count": 0,
+   "link_to": "Student Batch Name",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udfaf \u0645\u0642\u064a\u0627\u0633 \u0627\u0644\u062f\u0631\u062c\u0627\u062a",
+   "link_count": 0,
+   "link_to": "Grading Scale",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udde3\ufe0f \u0644\u063a\u0629 \u0627\u0644\u0637\u0627\u0644\u0628",
+   "link_count": 0,
+   "link_to": "Student Language",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\uddc2\ufe0f \u0646\u0648\u0639 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646",
+   "link_count": 0,
+   "link_to": "Exam Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "4\ufe0f\u20e3 \u0627\u0644\u0645\u0628\u0646\u0649 \u0648\u0627\u0644\u0645\u0631\u0627\u0641\u0642",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udeaa \u0627\u0644\u0642\u0627\u0639\u0629 \u0627\u0644\u062f\u0631\u0627\u0633\u064a\u0629",
+   "link_count": 0,
+   "link_to": "Room",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udfe0 \u0628\u064a\u062a \u0627\u0644\u0637\u0644\u0627\u0628",
+   "link_count": 0,
+   "link_to": "School House",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udeaa \u0642\u0627\u0639\u0627\u062a \u0627\u0644\u062a\u062f\u0631\u064a\u0633",
+   "link_count": 0,
+   "link_to": "Teaching Rooms",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u23f0 \u0627\u0644\u0641\u062a\u0631\u0627\u062a \u0627\u0644\u0632\u0645\u0646\u064a\u0629",
+   "link_count": 0,
+   "link_to": "Time Slots",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u2615 \u0648\u0642\u062a \u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629",
+   "link_count": 0,
+   "link_to": "Break",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "5\ufe0f\u20e3 \u0627\u0644\u0645\u0624\u0633\u0633\u0629 \u0648\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udfe2 \u0627\u0644\u0634\u0631\u0643\u0629 / \u0627\u0644\u0645\u0624\u0633\u0633\u0629",
+   "link_count": 0,
+   "link_to": "Company",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcc5 \u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+   "link_count": 0,
+   "link_to": "Fiscal Year",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcb0 \u0637\u0631\u0642 \u0627\u0644\u062f\u0641\u0639",
+   "link_count": 0,
+   "link_to": "Mode of Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udfe6 \u0627\u0644\u062d\u0633\u0627\u0628 \u0627\u0644\u0628\u0646\u0643\u064a",
+   "link_count": 0,
+   "link_to": "Bank Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u2699\ufe0f \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0646\u0638\u0627\u0645",
+   "link_count": 0,
+   "link_to": "System Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "6\ufe0f\u20e3 \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u0648\u0646",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udc64 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u0648\u0646",
+   "link_count": 0,
+   "link_to": "User",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udd11 \u0627\u0644\u0623\u062f\u0648\u0627\u0631",
+   "link_count": 0,
+   "link_to": "Role",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udda8\ufe0f \u0646\u0645\u0627\u0630\u062c \u0627\u0644\u0637\u0628\u0627\u0639\u0629",
+   "link_count": 0,
+   "link_to": "Print Format",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u2709\ufe0f \u062a\u0631\u0648\u064a\u0633\u0629 \u0627\u0644\u062e\u0637\u0627\u0628\u0627\u062a",
+   "link_count": 0,
+   "link_to": "Letter Head",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-02 22:48:06.806642",
+ "modified_by": "Administrator",
+ "module": "schools erp",
+ "name": "\u2699\ufe0f \u0627\u0644\u0628\u062f\u0621 \u0648\u0627\u0644\u062a\u0647\u064a\u0626\u0629",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "\ud83c\udfeb \u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u062f\u0627\u0631\u0633 \u0627\u0644\u0630\u0643\u064a",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "doc_view": "New",
+   "label": "\ud83d\uddd3\ufe0f \u0633\u0646\u0629 \u062f\u0631\u0627\u0633\u064a\u0629 \u062c\u062f\u064a\u062f\u0629",
+   "link_to": "Academic Year",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83d\udcc5 \u0641\u0635\u0644 \u062f\u0631\u0627\u0633\u064a \u062c\u062f\u064a\u062f",
+   "link_to": "Academic Term",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83c\udf93 \u0628\u0631\u0646\u0627\u0645\u062c \u062f\u0631\u0627\u0633\u064a \u062c\u062f\u064a\u062f",
+   "link_to": "Program",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83d\udcd8 \u0645\u0642\u0631\u0631 \u062c\u062f\u064a\u062f",
+   "link_to": "Course",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83d\udeaa \u0642\u0627\u0639\u0629 \u062c\u062f\u064a\u062f\u0629",
+   "link_to": "Room",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "\u2699\ufe0f \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062a\u0639\u0644\u064a\u0645",
+   "link_to": "Education Settings",
+   "type": "DocType"
+  }
+ ],
+ "title": "\u2699\ufe0f \u0627\u0644\u0628\u062f\u0621 \u0648\u0627\u0644\u062a\u0647\u064a\u0626\u0629"
+}

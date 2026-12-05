@@ -1,0 +1,232 @@
+<div id="msg" class="msg"></div>
+
+<div class="tabs">
+    <button data-tab="link" class="active">🔗 الربط والرقم</button>
+    <button data-tab="people">👪 المستلمون</button>
+    <button data-tab="send">📤 الإرسال والتقارير</button>
+    <button data-tab="log">🧾 سجل الرسائل وSMS</button>
+</div>
+
+<section id="tab-link">
+    <div class="card">
+        <h2>🔗 ربط رقم المدرسة</h2>
+        <p class="hint">اختر «🖥️ وسيط محلي (QR ربط جهاز)» ثم امسح رمز الباركود من واتساب في جوالك: الإعدادات ← الأجهزة المرتبطة ← ربط جهاز. لا تحتاج إلى إدخال رقم المدرسة، ويبقى واتساب في الجوال يعمل طبيعياً.</p>
+        <div class="qr-wrap">
+            <div class="qr-box" id="qrBox"><span>جارٍ تجهيز الباركود…</span></div>
+            <div style="flex:1;min-width:280px">
+                <div class="row" id="numberRow" style="margin-bottom:12px">
+                    <div class="field">
+                        <label>رقم واتساب المدرسة</label>
+                        <input type="text" id="waNumber" placeholder="مثال: 771234567">
+                    </div>
+                    <div class="field" style="max-width:150px">
+                        <label>مفتاح الدولة</label>
+                        <input type="text" id="waCountry" placeholder="967">
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom:12px">
+                    <div class="field">
+                        <label>طريقة الإرسال</label>
+                        <select id="waMode">
+                            <option value="link">🔗 رابط مباشر (QR يفتح محادثة المدرسة)</option>
+                            <option value="bridge">🖥️ وسيط محلي (QR ربط جهاز — بلا رقم)</option>
+                            <option value="cloud">☁️ واتساب السحابي (Cloud API)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>الوضع</label>
+                        <select id="waSendMode">
+                            <option value="manual">تحديد يدوي للأرقام والتقارير</option>
+                            <option value="auto">إرسال تلقائي (أقساط وتنبيهات)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom:12px">
+                    <div class="field" style="max-width:300px">
+                        <label>عنوان الوسيط المحلي (Bridge)</label>
+                        <input type="text" id="waBridge" placeholder="http://127.0.0.1:3100">
+                    </div>
+                    <div class="field" style="max-width:210px">
+                        <label>&nbsp;</label>
+                        <button class="blue" id="bridgeStartBtn">▶️ تشغيل الوسيط المحلي</button>
+                    </div>
+                    <div class="field" style="max-width:150px">
+                        <label>&nbsp;</label>
+                        <button id="bridgeTestBtn">🔌 اختبار الاتصال</button>
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom:12px">
+                    <div class="field" style="max-width:300px">
+                        <label>رقم لاختبار الإرسال (اختياري)</label>
+                        <input type="text" id="waTestTo" placeholder="967771234567">
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom:12px">
+                    <div class="field">
+                        <label>WhatsApp Phone ID (سحابي)</label>
+                        <input type="text" id="waPhoneId" placeholder="1234567890">
+                    </div>
+                    <div class="field">
+                        <label>Token (سحابي)</label>
+                        <input type="password" id="waToken" placeholder="اتركه فارغاً للإبقاء على المحفوظ">
+                    </div>
+                </div>
+                <div class="row">
+                    <button class="primary" id="saveBtn">💾 حفظ الإعدادات</button>
+                    <button id="qrBtn">🔄 تحديث الباركود</button>
+                    <button id="printBtn">🖨️ طباعة الباركود</button>
+                </div>
+                <div id="qrHint" class="pill" style="margin-top:14px">—</div>
+                <div id="bridgeHint" class="pill" style="margin-top:8px;display:none"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="tab-people" hidden>
+    <div class="card">
+        <h2>👪 أرقام أولياء الأمور</h2>
+        <p class="hint">تُؤخذ الأرقام من حقل الجوال في ملف الطالب أو من ملف ولي الأمر المرتبط به، حسب اختيارك.</p>
+        <div class="row" style="margin-bottom:10px">
+            <div class="field">
+                <label>الطالب (اكتب للبحث)</label>
+                <select id="filterStudent"><option value="">كل الطلاب</option></select>
+            </div>
+            <div class="field">
+                <label>ولي الأمر (اكتب للبحث)</label>
+                <select id="filterGuardian"><option value="">كل أولياء الأمور</option></select>
+            </div>
+        </div>
+        <div id="filterStudentInfo" class="pill" style="margin-bottom:14px">كل الطلاب — اختر طالباً لعرض ولي أمره وصفّه وشعبته</div>
+        <div class="row" style="margin-bottom:14px">
+            <div class="field">
+                <label>مصدر رقم ولي الأمر</label>
+                <select id="numberSource">
+                    <option value="both">الطالب أولاً ثم ولي الأمر</option>
+                    <option value="student">حقل الجوال في الطالب فقط</option>
+                    <option value="guardian">ملف ولي الأمر فقط</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>الصف</label>
+                <select id="filterGrade"><option value="">كل الصفوف</option></select>
+            </div>
+            <div class="field">
+                <label>الشعبة</label>
+                <select id="filterSection"><option value="">كل الشعب</option></select>
+            </div>
+            <div class="field" style="max-width:140px">
+                <label>&nbsp;</label>
+                <button class="blue" id="previewBtn">🔍 تحديث القائمة</button>
+            </div>
+        </div>
+        <div class="stats" style="margin-bottom:14px">
+            <div class="stat"><b id="cStudents">—</b><small>إجمالي الطلاب</small></div>
+            <div class="stat"><b id="cWith">—</b><small>لديهم رقم جوال</small></div>
+            <div class="stat"><b id="cWithout">—</b><small>بدون رقم جوال</small></div>
+        </div>
+        <div style="max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px">
+            <table>
+                <thead><tr><th>الطالب</th><th>الصف</th><th>الشعبة</th><th>ولي الأمر</th><th>الرقم</th><th>المصدر</th></tr></thead>
+                <tbody id="peopleBody"><tr><td colspan="6" class="muted">جارٍ التحميل…</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="tab-send" hidden>
+    <div class="card">
+        <h2>📤 إرسال التقارير والنتائج والأقساط</h2>
+        <p class="hint">اختر نوع الرسالة وحدّد الفئة (صف/شعبة). اترك «الطالب» و«ولي الأمر» على الكل لإرسال الرسالة إلى جميع أولياء الأمور، أو حدّد طالباً أو ولي أمر لارساله لولي الأمر المحدد فقط.</p>
+        <div class="row" style="margin-bottom:12px">
+            <div class="field">
+                <label>نوع الرسالة</label>
+                <select id="kind">
+                    <option value="fees">💵 أقساط ورسوم مستحقة</option>
+                    <option value="results">🏅 نتائج الطلاب</option>
+                    <option value="reports">📄 تقارير الحضور</option>
+                    <option value="custom">✍️ رسالة حرة</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>القالب</label>
+                <select id="template"><option value="">بدون قالب</option></select>
+            </div>
+            <div class="field">
+                <label>القناة</label>
+                <select id="channel">
+                    <option value="whatsapp">واتساب</option>
+                    <option value="sms">SMS</option>
+                </select>
+            </div>
+        </div>
+        <div class="row" style="margin-bottom:12px">
+            <div class="field">
+                <label>الطالب (يمكن اختيار أكثر من طالب)</label>
+                <select id="sendStudent" multiple><option value="">كل الطلاب</option></select>
+            </div>
+            <div class="field">
+                <label>ولي الأمر (اكتب للبحث)</label>
+                <select id="sendGuardian"><option value="">كل أولياء الأمور</option></select>
+            </div>
+        </div>
+        <div id="sendStudentInfo" class="pill" style="margin-bottom:12px">كل الطلاب — سيُرسل إلى جميع أولياء الأمور</div>
+        <div class="row" style="margin-bottom:12px">
+            <div class="field">
+                <label>الصف</label>
+                <select id="sendGrade"><option value="">كل الصفوف</option></select>
+            </div>
+            <div class="field">
+                <label>الشعبة</label>
+                <select id="sendSection"><option value="">كل الشعب</option></select>
+            </div>
+            <div class="field" style="max-width:150px">
+                <label>&nbsp;</label>
+                <button id="dryBtn">👁️ معاينة العدد</button>
+            </div>
+        </div>
+        <div class="field">
+            <label>نص الرسالة</label>
+            <textarea id="body" placeholder="اكتب الرسالة، ويمكنك استخدام: {student} {amount} {date} {exam} {total} {max} {percent} {present} {absent} {late} {school}"></textarea>
+        </div>
+        <div class="row" style="margin-top:12px">
+            <button class="primary" id="sendBtn">📤 إرسال إلى أولياء الأمور</button>
+            <span id="sendHint" class="muted" style="font-size:13px"></span>
+        </div>
+        <div id="sendPreview" style="margin-top:12px"></div>
+    </div>
+</section>
+
+<section id="tab-log" hidden>
+    <div class="card">
+        <h2>🧾 سجل الرسائل وSMS</h2>
+        <p class="hint">كل رسالة تُسجَّل هنا مع حالة الوصول الحقيقية: «تم التسليم» أو «لم تُسلَّم»، ويُحدَّث السجل تلقائياً من واتساب.</p>
+        <div class="row" style="margin-bottom:12px">
+            <div class="field">
+                <label>رسائل SMS</label>
+                <select id="smsEnabled">
+                    <option value="0">غير مفعّلة (تُحفظ في الانتظار)</option>
+                    <option value="1">مفعّلة عبر إعدادات SMS في الفرابي</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>اسم مرسل SMS</label>
+                <input type="text" id="smsSender" placeholder="اختياري">
+            </div>
+            <div class="field" style="max-width:150px">
+                <label>&nbsp;</label>
+                <button id="smsSaveBtn">💾 حفظ SMS</button>
+            </div>
+            <div class="field" style="max-width:190px">
+                <label>&nbsp;</label>
+                <button class="blue" id="statusBtn">🔄 تحديث حالة التسليم</button>
+            </div>
+        </div>
+        <div style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px">
+            <table>
+                <thead><tr><th>التاريخ</th><th>الطالب</th><th>ولي الأمر</th><th>الرقم</th><th>القناة</th><th>الحالة</th><th>النص</th></tr></thead>
+                <tbody id="logBody"><tr><td colspan="7" class="muted">جارٍ التحميل…</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</section>

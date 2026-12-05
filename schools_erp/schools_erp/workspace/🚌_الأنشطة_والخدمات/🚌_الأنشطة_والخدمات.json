@@ -1,0 +1,123 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"sp0124\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\ud83d\ude8c \u0627\u0644\u0623\u0646\u0634\u0637\u0629 \u0648\u0627\u0644\u062e\u062f\u0645\u0627\u062a</b>\"}}, {\"id\": \"sp0125\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\u26a1 \u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0633\u0631\u064a\u0639\u0629</b>\"}}, {\"id\": \"sp0126\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83c\udfa8 \u0646\u0634\u0627\u0637 \u0644\u0627\u0635\u0641\u064a\"}}, {\"id\": \"sp0127\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83c\udf93 \u0627\u0644\u062e\u0631\u064a\u062c\u0648\u0646\"}}, {\"id\": \"sp0128\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc66 \u062a\u0648\u0627\u0635\u0644 \u0623\u0648\u0644\u064a\u0627\u0621 \u0627\u0644\u0623\u0645\u0648\u0631\"}}, {\"id\": \"sp0129\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\ude0a \u0631\u0636\u0627 \u0623\u0648\u0644\u064a\u0627\u0621 \u0627\u0644\u0623\u0645\u0648\u0631\"}}, {\"id\": \"sp0130\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sp0131\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\ud83d\uddc2 \u0628\u0637\u0627\u0642\u0627\u062a \u0627\u0644\u0639\u0645\u0644</b>\"}}, {\"id\": \"sp0132\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"\u0627\u0644\u0623\u0646\u0634\u0637\u0629 \u0648\u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0627\u062a\"}}, {\"id\": \"sp0133\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"\u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0648\u0627\u0644\u0631\u0636\u0627\"}}]",
+ "creation": "2026-12-02 22:12:59.866035",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "truck",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "\ud83d\ude8c \u0627\u0644\u0623\u0646\u0634\u0637\u0629 \u0648\u0627\u0644\u062e\u062f\u0645\u0627\u062a",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u0627\u0644\u0623\u0646\u0634\u0637\u0629 \u0648\u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0627\u062a",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udfa8 \u0646\u0634\u0627\u0637 \u0644\u0627\u0635\u0641\u064a",
+   "link_count": 0,
+   "link_to": "Extra Curricular Activity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udf93 \u0627\u0644\u062e\u0631\u064a\u062c\u0648\u0646",
+   "link_count": 0,
+   "link_to": "Alumni",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83e\udd1d \u0646\u0634\u0627\u0637 \u0625\u0631\u0634\u0627\u062f\u064a",
+   "link_count": 0,
+   "link_to": "Mentorship Activity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0648\u0627\u0644\u0631\u0636\u0627",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc66 \u062a\u0648\u0627\u0635\u0644 \u0623\u0648\u0644\u064a\u0627\u0621 \u0627\u0644\u0623\u0645\u0648\u0631",
+   "link_count": 0,
+   "link_to": "Parental Engagement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\ude0a \u0631\u0636\u0627 \u0623\u0648\u0644\u064a\u0627\u0621 \u0627\u0644\u0623\u0645\u0648\u0631",
+   "link_count": 0,
+   "link_to": "Satisfaction",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-02 22:48:08.218111",
+ "modified_by": "Administrator",
+ "module": "schools erp",
+ "name": "\ud83d\ude8c \u0627\u0644\u0623\u0646\u0634\u0637\u0629 \u0648\u0627\u0644\u062e\u062f\u0645\u0627\u062a",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "\ud83c\udfeb \u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u062f\u0627\u0631\u0633 \u0627\u0644\u0630\u0643\u064a",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 9.0,
+ "shortcuts": [
+  {
+   "doc_view": "New",
+   "label": "\ud83c\udfa8 \u0646\u0634\u0627\u0637 \u0644\u0627\u0635\u0641\u064a",
+   "link_to": "Extra Curricular Activity",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83c\udf93 \u0627\u0644\u062e\u0631\u064a\u062c\u0648\u0646",
+   "link_to": "Alumni",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc66 \u062a\u0648\u0627\u0635\u0644 \u0623\u0648\u0644\u064a\u0627\u0621 \u0627\u0644\u0623\u0645\u0648\u0631",
+   "link_to": "Parental Engagement",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83d\ude0a \u0631\u0636\u0627 \u0623\u0648\u0644\u064a\u0627\u0621 \u0627\u0644\u0623\u0645\u0648\u0631",
+   "link_to": "Satisfaction",
+   "type": "DocType"
+  }
+ ],
+ "title": "\ud83d\ude8c \u0627\u0644\u0623\u0646\u0634\u0637\u0629 \u0648\u0627\u0644\u062e\u062f\u0645\u0627\u062a"
+}

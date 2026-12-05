@@ -1,0 +1,215 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"sp0111\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\ud83d\udce6 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 \u0648\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a</b>\"}}, {\"id\": \"sp0112\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\u26a1 \u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0633\u0631\u064a\u0639\u0629</b>\"}}, {\"id\": \"sp0113\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\udce6 \u0635\u0646\u0641 \u062c\u062f\u064a\u062f\"}}, {\"id\": \"sp0114\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83c\udfec \u0645\u062e\u0632\u0646 \u062c\u062f\u064a\u062f\"}}, {\"id\": \"sp0115\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\ude9a \u0645\u0648\u0631\u062f \u062c\u062f\u064a\u062f\"}}, {\"id\": \"sp0116\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\udce5 \u062d\u0631\u0643\u0629 \u0645\u062e\u0632\u0646\u064a\u0629\"}}, {\"id\": \"sp0117\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83e\uddfe \u0641\u0627\u062a\u0648\u0631\u0629 \u0645\u0634\u062a\u0631\u064a\u0627\u062a\"}}, {\"id\": \"sp0118\", \"type\": \"shortcut\", \"data\": {\"col\": 3, \"shortcut_name\": \"\ud83d\udcc4 \u0623\u0631\u0635\u062f\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646\"}}, {\"id\": \"sp0119\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sp0120\", \"type\": \"header\", \"data\": {\"col\": 12, \"text\": \"<b>\ud83d\uddc2 \u0628\u0637\u0627\u0642\u0627\u062a \u0627\u0644\u0639\u0645\u0644</b>\"}}, {\"id\": \"sp0121\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"1\ufe0f\u20e3 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629\"}}, {\"id\": \"sp0122\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"2\ufe0f\u20e3 \u0627\u0644\u062d\u0631\u0643\u0627\u062a \u0648\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a\"}}, {\"id\": \"sp0123\", \"type\": \"card\", \"data\": {\"col\": 4, \"card_name\": \"3\ufe0f\u20e3 \u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631\"}}]",
+ "creation": "2026-12-02 22:12:59.702517",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "package",
+ "idx": 0,
+ "indicator_color": "orange",
+ "is_hidden": 0,
+ "label": "\ud83d\udce6 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 \u0648\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "1\ufe0f\u20e3 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udce6 \u0627\u0644\u0635\u0646\u0641",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\uddc2\ufe0f \u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0623\u0635\u0646\u0627\u0641",
+   "link_count": 0,
+   "link_to": "Item Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udcd0 \u0648\u062d\u062f\u0629 \u0627\u0644\u0642\u064a\u0627\u0633",
+   "link_count": 0,
+   "link_to": "UOM",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83c\udfec \u0627\u0644\u0645\u062e\u0632\u0646",
+   "link_count": 0,
+   "link_to": "Warehouse",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\ude9a \u0627\u0644\u0645\u0648\u0631\u062f",
+   "link_count": 0,
+   "link_to": "Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "2\ufe0f\u20e3 \u0627\u0644\u062d\u0631\u0643\u0627\u062a \u0648\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udce5 \u062d\u0631\u0643\u0629 \u0645\u062e\u0632\u0646\u064a\u0629",
+   "link_count": 0,
+   "link_to": "Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\u2696\ufe0f \u062a\u0633\u0648\u064a\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
+   "link_count": 0,
+   "link_to": "Stock Reconciliation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udccb \u0623\u0645\u0631 \u0634\u0631\u0627\u0621",
+   "link_count": 0,
+   "link_to": "Purchase Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83d\udce5 \u0627\u0633\u062a\u0644\u0627\u0645 \u0645\u0634\u062a\u0631\u064a\u0627\u062a",
+   "link_count": 0,
+   "link_to": "Purchase Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "\ud83e\uddfe \u0641\u0627\u062a\u0648\u0631\u0629 \u0645\u0634\u062a\u0631\u064a\u0627\u062a",
+   "link_count": 0,
+   "link_to": "Purchase Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "3\ufe0f\u20e3 \u0627\u0644\u062a\u0642\u0627\u0631\u064a\u0631",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "\ud83d\udcc4 \u0623\u0631\u0635\u062f\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
+   "link_count": 0,
+   "link_to": "Stock Balance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "\ud83d\udcc4 \u062d\u0631\u0643\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
+   "link_count": 0,
+   "link_to": "Stock Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-02 22:48:08.090583",
+ "modified_by": "Administrator",
+ "module": "schools erp",
+ "name": "\ud83d\udce6 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 \u0648\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "\ud83c\udfeb \u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u062f\u0627\u0631\u0633 \u0627\u0644\u0630\u0643\u064a",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 8.0,
+ "shortcuts": [
+  {
+   "doc_view": "New",
+   "label": "\ud83d\udce6 \u0635\u0646\u0641 \u062c\u062f\u064a\u062f",
+   "link_to": "Item",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83c\udfec \u0645\u062e\u0632\u0646 \u062c\u062f\u064a\u062f",
+   "link_to": "Warehouse",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83d\ude9a \u0645\u0648\u0631\u062f \u062c\u062f\u064a\u062f",
+   "link_to": "Supplier",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83d\udce5 \u062d\u0631\u0643\u0629 \u0645\u062e\u0632\u0646\u064a\u0629",
+   "link_to": "Stock Entry",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "\ud83e\uddfe \u0641\u0627\u062a\u0648\u0631\u0629 \u0645\u0634\u062a\u0631\u064a\u0627\u062a",
+   "link_to": "Purchase Invoice",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "\ud83d\udcc4 \u0623\u0631\u0635\u062f\u0629 \u0627\u0644\u0645\u062e\u0632\u0648\u0646",
+   "link_to": "Stock Balance",
+   "report_ref_doctype": "Stock Ledger Entry",
+   "type": "Report"
+  }
+ ],
+ "title": "\ud83d\udce6 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 \u0648\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a"
+}

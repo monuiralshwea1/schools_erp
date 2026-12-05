@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d9488">
+    <title>نظام المدارس الذكي — إدارة أكاديمية ومالية وموارد بشرية</title>
+    <link rel="stylesheet" href="/assets/schools_erp/schoolspro/assets/app.css?v=1.3.0">
+    <link rel="stylesheet" href="/assets/schools_erp/schoolspro/assets/school.css?v=1.3.0">
+    <script>
+        window.SCHOOLSPRO_API_BASE = '/api/method/schools_erp.schoolspro.api.dispatch';
+        window.SCHOOLSPRO_CSRF = '{{ csrf_token }}';
+    </script>
+    <style>
+        .navbar, .footer, #navbar-breadcrumbs, .page-head-frappe { display: none !important; }
+        body { margin: 0; }
+        #boot .boot-logo { background: linear-gradient(135deg, #14b8a6, #0ea5e9); color: #042f2e; font-weight: 900; }
+    </style>
+</head>
+<body>
+    <div id="boot" class="boot">
+        <div class="boot-inner">
+            <div class="boot-logo">SE</div>
+            <strong style="font-size:17px">SCHOOLS PRO</strong>
+            <div class="small" style="color:#8fa3bd;margin-top:4px">نظام المدارس الذكي — جارٍ التحميل</div>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div id="auth" class="auth hidden">
+        <div class="auth-brand">
+            <div>
+                <div class="brand" style="padding:0 0 10px">
+                    <div class="brand-mark">SE</div>
+                    <div class="brand-text"><strong style="color:#fff">SCHOOLS PRO</strong><small>نظام المدارس الذكي</small></div>
+                </div>
+                <h1>نظام مدرسي متكامل وذكي<br>شؤون طلاب وكنترول ورسوم وموارد بشرية</h1>
+                <p>منصة واحدة تدير الطلاب وأولياء الأمور والشعب والمواد والامتحانات والدرجات والرسوم والأقساط والخزينة والمخازن والمواصلات والأنشطة والرسائل، مع مستخدمين وصلاحيات دقيقة وتقارير جاهزة.</p>
+                <div class="auth-features">
+                    <div class="auth-feature">🎓 شؤون الطلاب والكنترول والنتائج</div>
+                    <div class="auth-feature">💵 الرسوم والأقساط والتحصيل والأستاذ العام</div>
+                    <div class="auth-feature">👥 موارد بشرية وحضور ورواتب</div>
+                    <div class="auth-feature">🚌 مواصلات وأنشطة ومخازن ورسائل</div>
+                </div>
+            </div>
+            <div class="small" style="color:#5d7a92">صلاحيات حسب الدور — مدير مدرسة، شؤون طلاب، محاسب، معلم، أمين مخزن — وكلمات مرور مشفّرة.</div>
+        </div>
+        <div class="auth-panel">
+            <div class="auth-card">
+                <div class="logo">SE</div>
+                <h2 id="authTitle">تسجيل الدخول</h2>
+                <div class="sub" id="authSub">أدخل بيانات حسابك للوصول إلى النظام</div>
+                <div id="authError" class="auth-error"></div>
+                <form id="loginForm">
+                    <div class="field">
+                        <label for="loginUsername">اسم المستخدم</label>
+                        <input id="loginUsername" autocomplete="username" placeholder="اسم المستخدم" required>
+                    </div>
+                    <div class="field">
+                        <label for="loginPassword">كلمة المرور</label>
+                        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                    </div>
+                    <button class="btn btn-primary w-full" type="submit" id="loginBtn">دخول النظام</button>
+                </form>
+                <form id="setupForm" class="hidden">
+                    <div class="field">
+                        <label for="setupSchool">اسم المدرسة</label>
+                        <input id="setupSchool" placeholder="مثال: مدرسة النخبة الأهلية" required>
+                    </div>
+                    <div class="field">
+                        <label for="setupName">اسمك الكامل</label>
+                        <input id="setupName" placeholder="مدير النظام" required>
+                    </div>
+                    <div class="field">
+                        <label for="setupUsername">اسم الدخول</label>
+                        <input id="setupUsername" autocomplete="username" placeholder="admin" required>
+                    </div>
+                    <div class="field">
+                        <label for="setupPassword">كلمة المرور</label>
+                        <input id="setupPassword" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل" required>
+                        <div class="help">8 أحرف على الأقل، وتُخزَّن مشفّرة ولا يمكن استرجاعها.</div>
+                    </div>
+                    <button class="btn btn-primary w-full" type="submit" id="setupBtn">إنشاء الحساب وبدء الاستخدام</button>
+                </form>
+                <div class="auth-foot">Schools Pro v1.0 — نظام المدارس الذكي</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" class="shell hidden">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark" id="brandMark">SE</div>
+                <div class="brand-text">
+                    <strong id="brandName">المدارس الذكي</strong>
+                    <small id="brandSub">نظام إدارة المدرسة</small>
+                </div>
+            </div>
+            <nav class="nav" id="nav"></nav>
+            <div class="sidebar-foot" id="sideFoot">Schools Pro</div>
+        </aside>
+        <div class="sidebar-backdrop hidden" id="sbBackdrop"></div>
+        <div class="main">
+            <div class="topbar-wrap">
+                <div class="topbar">
+                    <button class="icon-btn menu-toggle" id="menuToggle" title="إظهار/إخفاء القائمة" aria-label="القائمة">☰</button>
+                    <div class="page-head">
+                        <h1 id="pageTitle">نبض المدرسة</h1>
+                        <span id="pageSub"></span>
+                    </div>
+                    <div class="topbar-actions">
+                        <span class="badge info" id="yearChip" title="العام الدراسي الحالي"></span>
+                        <button class="icon-btn" id="notifBtn" title="الإشعارات" aria-label="الإشعارات">🔔<span class="dot hidden" id="notifDot"></span></button>
+                        <button class="icon-btn" id="themeBtn" title="الوضع الليلي" aria-label="الوضع الليلي">🌙</button>
+                        <button class="btn btn-sm" id="userBtn" title="حسابك" aria-label="حسابك">👤 <span id="userName"></span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="view" id="view"></div>
+        </div>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div class="toast-root" id="toastRoot"></div>
+
+    <script src="/assets/schools_erp/schoolspro/assets/core.js?v=1.3.0"></script>
+    <script src="/assets/schools_erp/schoolspro/assets/modules-students.js?v=1.3.0"></script>
+    <script src="/assets/schools_erp/schoolspro/assets/modules-staff.js?v=1.3.0"></script>
+    <script src="/assets/schools_erp/schoolspro/assets/modules-finance.js?v=1.3.0"></script>
+    <script src="/assets/schools_erp/schoolspro/assets/modules-control.js?v=1.3.0"></script>
+    <script src="/assets/schools_erp/schoolspro/assets/modules-ops.js?v=1.3.0"></script>
+    <script src="/assets/schools_erp/schoolspro/assets/modules-archive.js?v=1.3.0"></script>
+    <script src="/assets/schools_erp/schoolspro/assets/modules-misc.js?v=1.3.0"></script>
+    <script src="/assets/schools_erp/schoolspro/assets/modules-settings.js?v=1.3.0"></script>
+</body>
+</html>

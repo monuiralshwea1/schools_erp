@@ -1,0 +1,14 @@
+{
+  "name": "schools-whatsapp-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "وسيط واتساب ويب لنظام المدارس الذكي: يولّد رمز ربط الجهاز ويرسل الرسائل",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.24",
+    "qrcode": "1.5.4"
+  }
+}

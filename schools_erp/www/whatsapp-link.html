@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page_title %}{{ page_title }}{% else %}ربط واتساب المدرسة{% endif %}</title>
+    <link rel="stylesheet" href="{{ asset_css }}">
+    <style>
+        body { margin: 0; background: #f4f6fb; }
+        header.top {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            padding: 14px 20px; background: #0f172a; color: #fff;
+        }
+        header.top h1 { font-size: 18px; margin: 0; font-weight: 600; }
+        header.top .grow { flex: 1; }
+        header.top a.back {
+            color: #fff; text-decoration: none; background: #1e293b; border-radius: 8px;
+            padding: 8px 14px; font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<header class="top">
+    <h1>📱 ربط واتساب المدرسة</h1>
+    <span style="color:#94a3b8">{% if school_name %}{{ school_name }}{% else %}نظام المدارس الذكي{% endif %}</span>
+    <span class="grow"></span>
+    <a class="back" href="/app/whatsapp-link">↩ فتح داخل لوحة النظام</a>
+</header>
+
+<main class="wa-panel">
+    {% if not logged_in %}
+    <div class="card center-login">
+        <h2>سجّل الدخول أولاً</h2>
+        <p class="hint">صفحة ربط واتساب تعمل بصلاحية مدير النظام أو مدير التعليم.</p>
+        <a class="back" href="/login?redirect-to=/whatsapp-link">تسجيل الدخول</a>
+    </div>
+    {% else %}
+    {% include "templates/includes/whatsapp_link_panel.html" %}
+    {% endif %}
+</main>
+
+{% if logged_in %}
+    <script src="{{ asset_js }}"></script>
+<script>
+    (function () {
+        "use strict";
+        var root = document.querySelector(".wa-panel");
+        if (window.schools_whatsapp_panel) {
+            window.schools_whatsapp_panel.mount(root, "{{ csrf_token }}");
+        }
+    })();
+</script>
+{% endif %}
+</body>
+</html>
