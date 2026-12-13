@@ -5,6 +5,7 @@ import frappe
 
 from schools_erp.instructor_log import ensure_page
 from schools_erp.schools_guide import ensure_page as ensure_guide_page
+from schools_erp.whatsapp_link import ensure_page as ensure_whatsapp_page
 
 from . import store, translations, workspaces
 
@@ -41,6 +42,7 @@ def after_install():
     store.ensure_state_row()
     ensure_page()
     ensure_guide_page()
+    ensure_whatsapp_page()
     try:
         workspaces.install()
     except Exception:  # noqa: BLE001 - لا نُفشل التثبيت بسبب مساحات العمل
@@ -60,6 +62,7 @@ def after_migrate():
     store.ensure_state_row()
     ensure_page()
     ensure_guide_page()
+    ensure_whatsapp_page()
     try:
         workspaces.ensure()
     except Exception:  # noqa: BLE001

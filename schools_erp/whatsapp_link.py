@@ -47,6 +47,64 @@ SETTING_KEYS = (
 
 MANAGER_ROLES = ("System Manager", "Education Manager")
 
+PAGE = "whatsapp-link"
+PAGE_TITLE = "📱 ربط واتساب المدرسة"
+PAGE_JS = "schools_erp/page/whatsapp_link/whatsapp_link.js"
+
+
+# ── صفحة الديسك: إنشاء السجل تلقائيًا ───────────────────────────────────────
+def ensure_page():
+    """ينشئ سجل الصفحة غير القياسية إن لم يكن موجوداً.
+
+    المسار /app/whatsapp-link يحتاج سجل Page في قاعدة البيانات، وواجهته
+    تُحمَّل من page_js في hooks.py. السيرفر الجديد لا يملك السجل فيظهر خطأ
+    «الصفحة whatsapp-link غير موجود»، لذلك يُنشأ هنا بعد التثبيت والترحيل
+    وعند أول فتح للمسار.
+    """
+    try:
+        if frappe.db.exists("Page", PAGE):
+            return False
+    except Exception:  # noqa: BLE001 - قد لا يوجد جدول الصفحات بعد
+        return False
+    doc = frappe.get_doc({
+        "doctype": "Page",
+        "page_name": PAGE,
+        "title": PAGE_TITLE,
+        "module": "schools erp",
+        "standard": "No",
+    })
+    try:
+        # ignore_validate يتجاوز شرط «Not in Developer Mode» في الإنتاج
+        doc.insert(ignore_permissions=True, ignore_validate=True)
+    except Exception:  # noqa: BLE001
+        frappe.log_error(frappe.get_traceback(), "whatsapp_link: ensure_page insert")
+        try:
+            doc = frappe.get_doc({
+                "doctype": "Page", "name": PAGE, "page_name": PAGE,
+                "title": PAGE_TITLE, "module": "schools erp", "standard": "No",
+            })
+            doc.db_insert()
+        except Exception:  # noqa: BLE001
+            frappe.log_error(frappe.get_traceback(), "whatsapp_link: ensure_page db_insert")
+            return False
+    frappe.db.commit()
+    frappe.clear_cache()
+    return True
+
+
+def ensure_page_on_request():
+    """يستدعيه Frappe قبل كل طلب: ينشئ الصفحة فقط عند فتح مسارها."""
+    try:
+        request = getattr(frappe.local, "request", None)
+        path = str(getattr(request, "path", "") or "")
+        if not path.startswith("/app/" + PAGE):
+            return
+        if getattr(frappe.local.flags, "in_install", False):
+            return
+        ensure_page()
+    except Exception:  # noqa: BLE001 - لا نُفشل الطلب بسبب الإصلاح الذاتي
+        frappe.log_error(frappe.get_traceback(), "whatsapp_link: ensure_page_on_request")
+
 
 # ── صلاحيات وأدوات عامة ─────────────────────────────────────────────────────
 def _require_manager():

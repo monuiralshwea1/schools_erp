@@ -18,6 +18,16 @@ app_include_js = [
     asset("/assets/schools_erp/js/whatsapp_link_panel.js"),
 ]
 
+# صفحة Desk: /app/whatsapp-link — تربط سجل الصفحة بملف واجهتها داخل التطبيق،
+# فبدون هذا الربط يُفتح المسار فارغًا أو تظهر رسالة «الصفحة غير موجودة»
+page_js = {
+    "whatsapp-link": "schools_erp/page/whatsapp_link/whatsapp_link.js",
+}
+
+# إصلاح ذاتي: يضمن وجود سجل الصفحة قبل فتح /app/whatsapp-link على أي سيرفر
+# (السيرفر الجديد قد يكون منسوخًا من المستودع قبل إضافة إنشاء الصفحة)
+before_request = ["schools_erp.whatsapp_link.ensure_page_on_request"]
+
 # إرسال تلقائي لتذكيرات الأقساط عند اختيار الوضع التلقائي في صفحة ربط واتساب
 scheduler_events = {
     "daily": ["schools_erp.whatsapp_link.auto_dispatch"],

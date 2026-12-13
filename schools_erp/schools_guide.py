@@ -47,7 +47,7 @@ def ensure_page():
         "title": TITLE,
         "module": "schools erp",
         "standard": "No",
-    }).insert(ignore_permissions=True)
+    }).insert(ignore_permissions=True, ignore_validate=True)
     return True
 
 
