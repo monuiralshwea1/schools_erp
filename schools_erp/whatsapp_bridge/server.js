@@ -5,31 +5,35 @@
  *
  * • يرتبط بواتساب كمتصفح/جهاز مرتبط، فيولّد رمز QR حقيقياً من سيرفرات واتساب.
  * • يُمسح الرمز من: واتساب في الجوال ← الإعدادات ← الأجهزة المرتبطة ← ربط جهاز.
- * • بعد الربط تُستخدم الجلسة للإرسال إلى أولياء الأمور دون أي إدخال لرقم المدرسة،
- *   ودون الحاجة إلى فتح واتساب على الجوال في كل مرة.
- * • الجلسة تُحفظ في مجلد data/ فلا حاجة للمسح مرة أخرى بعد إعادة التشغيل.
+ * • الجلسة تُحفظ في مجلد data/ فتبقى تعمل بعد إعادة التشغيل.
  *
  * نقاط الاتصال (JSON):
- *   GET  /status  → { online, connected, linked, qr (data URL), qrText, user, error, uptimeSeconds }
+ *   GET  /status  → { online, connected, linked, qr, user, error, uptimeSeconds }
+ *   GET  /receipts → { ok, receipts: [...] }  (تأكيدات التسليم)
  *   POST /send    ← { to: "967771234567", text: "..." }
- *   GET  /health  → { ok: true }
+ *   POST /logout  → مسح الجلسة والبدء من جديد
+ *
+ * ملاحظة: Baileys 7 يعرّف أرقام الهواتف بـ LID تلقائياً، لذلك نرسل إلى
+ * المعرّف الذي يعيده onWhatsApp بدل تركيب المعرّف يدوياً.
  */
 
-const fs = require("fs");
-const http = require("http");
-const path = require("path");
+import fs from "fs";
+import http from "http";
+import path from "path";
+import { fileURLToPath } from "url";
 
-const QRCode = require("qrcode");
-const baileys = require("@whiskeysockets/baileys");
+import QRCode from "qrcode";
+import makeWASocket, {
+    useMultiFileAuthState,
+    fetchLatestBaileysVersion,
+    DisconnectReason,
+    Browsers
+} from "@whiskeysockets/baileys";
 
-const makeWASocket = baileys.default || baileys.makeWASocket;
-const useMultiFileAuthState = baileys.useMultiFileAuthState;
-const DisconnectReason = baileys.DisconnectReason;
-const fetchLatestBaileysVersion = baileys.fetchLatestBaileysVersion;
-
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.WA_BRIDGE_PORT || 3100);
 const HOST = process.env.WA_BRIDGE_HOST || "127.0.0.1";
-const DATA_DIR = path.resolve(__dirname, process.env.WA_BRIDGE_DATA || "data");
+const DATA_DIR = path.resolve(HERE, process.env.WA_BRIDGE_DATA || "data");
 const STARTED_AT = Date.now();
 
 const logger = {
@@ -51,8 +55,6 @@ let sock = null;
 let starting = false;
 
 // ── تأكيدات التسليم ─────────────────────────────────────────────────────────
-// واتساب يبلّغ عن حالة كل رسالة (إرسال/تسليم/قراءة) بعد إرسالها. نحتفظ بها
-// هنا حتى يقرأها نظام المدارس ويكتب في السجل «تم التسليم» أو «لم تُسلَّم».
 const receipts = new Map();
 const RECEIPT_LIMIT = 1200;
 const RECEIPT_FILE = path.join(DATA_DIR, "receipts.json");
@@ -65,9 +67,8 @@ const ACK_RANK = { failed: 0, pending: 1, sent: 2, delivered: 3, read: 4 };
 let saveTimer = null;
 
 // ── نسخة من الرسائل المرسلة ─────────────────────────────────────────────────
-// جوال المستلم يطلب أحياناً «إعادة إرسال» رسالة لم يستطع فك تشفيرها (يظهر عنده
-// «في انتظار هذه الرسالة»). إن لم يُجِب الوسيط على الطلب تبقى الرسالة بلا
-// إقرار تسليم إلى الأبد. نحتفظ بالرسائل المرسلة هنا حتى نستطيع الرد على الطلب.
+// بعض الأجهزة تطلب «إعادة إرسال» رسالة لم تستطع فك تشفيرها. نحتفظ بالرسائل
+// حتى نستطيع الرد على الطلب بدل بقائها بلا إقرار إلى الأبد.
 const sentStore = new Map();
 const SENT_LIMIT = 400;
 
@@ -82,36 +83,6 @@ function rememberSent(message) {
     }
 }
 
-// إعادة إرسال تلقائية: بعض الأجهزة تحفظ مفتاحاً قديماً فلا تفكّ الرسالة ولا
-// تُرسل إقرار تسليم. بعد ٣٠ ثانية بلا تسليم نجدّد المفتاح ونرسل مرة واحدة فقط.
-const DELIVERY_WAIT_MS = 30000;
-
-function armDeliveryCheck(id, jid, body, attempt) {
-    if (!id) return;
-    const round = attempt || 1;
-    setTimeout(async () => {
-        const current = receipts.get(String(id)) || {};
-        if ((ACK_RANK[current.status] || 0) >= ACK_RANK.delivered) return;
-        if (round > 1) {
-            console.log("[whatsapp-bridge] still undelivered after resend", id);
-            return;
-        }
-        if (!state.connected || !sock) return;
-        try {
-            await sock.authState.keys.set({ session: { [jid]: null } });
-            if (sock.assertSessions) await sock.assertSessions([jid], true);
-            const again = await sock.sendMessage(jid, { text: body });
-            const newId = String((again && again.key && again.key.id) || "");
-            rememberSent(again);
-            rememberReceipt(newId, { to: jid, status: "sent", autoResendOf: String(id) });
-            console.log("[whatsapp-bridge] auto-resend (no delivery)", id, "->", newId);
-            armDeliveryCheck(newId, jid, body, 2);
-        } catch (err) {
-            console.log("[whatsapp-bridge] auto-resend failed", String((err && err.message) || err));
-        }
-    }, DELIVERY_WAIT_MS);
-}
-
 async function serveRetry(key) {
     const id = String((key && key.id) || "");
     const message = id ? sentStore.get(id) : null;
@@ -124,6 +95,7 @@ async function serveRetry(key) {
     return undefined;
 }
 
+// ── تأكيدات التسليم: حفظ وتحديث ─────────────────────────────────────────────
 function persistReceipts() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
@@ -189,6 +161,7 @@ function clearSessionFiles() {
     }
 }
 
+// ── الاتصال بواتساب ─────────────────────────────────────────────────────────
 async function start() {
     if (starting) return;
     starting = true;
@@ -207,10 +180,9 @@ async function start() {
             auth,
             version,
             logger,
-            printQRInTerminal: false,
             syncFullHistory: false,
             markOnlineOnConnect: false,
-            browser: ["Schools ERP", "Chrome", "1.0.0"],
+            browser: Browsers.ubuntu("Chrome"),
             getMessage: (key) => serveRetry(key)
         });
 
@@ -222,7 +194,6 @@ async function start() {
                 const receipt = (item && item.receipt) || {};
                 if (!key || !key.id) return;
                 applyStatus(key.id, receipt.readTimestamp ? "read" : "delivered");
-                console.log("[whatsapp-bridge] receipt", key.id, receipt.readTimestamp ? "read" : "delivered");
             });
         });
 
@@ -232,7 +203,6 @@ async function start() {
                 const update = (item && item.update) || {};
                 if (!key || !key.id) return;
                 if (update.status !== undefined && update.status !== null) {
-                    console.log("[whatsapp-bridge] status", key.id, update.status);
                     applyStatus(key.id, ACK_STATUS[update.status] || "");
                 }
                 const params = update.messageStubParameters || [];
@@ -268,8 +238,7 @@ async function start() {
             if (connection === "close") {
                 state.connected = false;
                 const code = last && last.error && last.error.output ? last.error.output.statusCode : 0;
-                const loggedOut = code === DisconnectReason.loggedOut;
-                if (loggedOut) {
+                if (code === DisconnectReason.loggedOut) {
                     state.error = "أُلغي الربط من الهاتف؛ امسح رمزاً جديداً.";
                     setQr("");
                     console.log("[whatsapp-bridge] logged out from phone");
@@ -283,7 +252,7 @@ async function start() {
         });
     } catch (err) {
         state.error = String((err && err.message) || err);
-        console.error("[whatsapp-bridge] start failed", state.error);
+        console.error("[whatsapp-bridge] start failed", err);
         sock = null;
         setTimeout(() => { starting = false; start(); }, 8000);
         return;
@@ -291,11 +260,27 @@ async function start() {
     starting = false;
 }
 
+// ── الإرسال ─────────────────────────────────────────────────────────────────
 function normalizeJid(raw) {
     let digits = String(raw || "").replace(/\D+/g, "");
     if (digits.startsWith("00")) digits = digits.slice(2);
     if (!digits) return "";
     return digits + "@s.whatsapp.net";
+}
+
+// يشرح سبب رفض واتساب برسالة واضحة بدل النص الخام bad-request
+function describeSendError(err, jid) {
+    const status = (err && err.output && err.output.statusCode) || (err && err.statusCode) || 0;
+    const text = String((err && err.message) || err);
+    const number = String(jid || "").split("@")[0];
+    if (status === 400 || text === "bad-request") {
+        return "رفض واتساب الطلب (400 bad-request) للرقم " + number +
+            " — تأكد أن الرقم صحيح ومسجل في واتساب، وإن تكرر فأعد ربط الجوال";
+    }
+    if (status === 401 || status === 403) {
+        return "رفض واتساب الجلسة (" + status + ")؛ أعد ربط الجوال بمسح رمز جديد";
+    }
+    return text || "فشل إرسال الرسالة";
 }
 
 async function sendText(to, text, options) {
@@ -307,34 +292,42 @@ async function sendText(to, text, options) {
     const body = String(text || "").trim();
     if (!body) throw new Error("نص الرسالة فارغ");
 
-    // تحديث المفتاح القديم لجهاز المستلم: الرسائل التي لا تُفكّ عند المستلم
-    // تحتاج مفاتيح جديدة، فنحذف الجلسة المحفوظة ليطلب الوسيط حزمة مفاتيح حديثة.
+    // تحديث مفتاح جهاز المستلم عند طلب إعادة الإرسال
     if (options && options.refresh) {
         try {
-            await sock.authState.keys.set({ session: { [jid]: null } });
-            if (sock.assertSessions) await sock.assertSessions([jid], true);
+            await sock.assertSessions([jid], true);
             console.log("[whatsapp-bridge] session refreshed", jid);
         } catch (err) {
             /* لا شيء */
         }
     }
 
-    let exists = true;
+    // نستخدم المعرّف الرسمي من واتساب (قد يكون LID) بدل تركيب المعرّف يدوياً
+    let target = jid;
     try {
         const found = await sock.onWhatsApp(jid);
-        exists = Boolean(found && found[0] && found[0].exists);
+        const hit = Array.isArray(found) ? found[0] : null;
+        if (hit && hit.exists === false) throw new Error("الرقم غير مسجل في واتساب");
+        if (hit && hit.jid) target = hit.jid;
     } catch (err) {
-        exists = true;
+        const message = String((err && err.message) || err);
+        if (message.includes("غير مسجل")) throw err;
+        console.log("[whatsapp-bridge] onWhatsApp failed", jid, message);
     }
-    if (!exists) throw new Error("الرقم غير مسجل في واتساب");
-    const sent = await sock.sendMessage(jid, { text: body });
-    const id = String((sent && sent.key && sent.key.id) || "");
-    rememberSent(sent);
-    rememberReceipt(id, { to: jid, status: "sent" });
-    armDeliveryCheck(id, jid, body, 1);
-    return { jid, id };
+
+    try {
+        const sent = await sock.sendMessage(target, { text: body });
+        const id = String((sent && sent.key && sent.key.id) || "");
+        rememberSent(sent);
+        rememberReceipt(id, { to: target, status: "sent" });
+        return { jid: target, id };
+    } catch (err) {
+        console.error("[whatsapp-bridge] send failed", target, err);
+        throw new Error(describeSendError(err, target));
+    }
 }
 
+// ── HTTP ────────────────────────────────────────────────────────────────────
 function json(res, code, payload) {
     const body = JSON.stringify(payload);
     res.writeHead(code, {
@@ -408,7 +401,6 @@ const server = http.createServer((req, res) => {
     }
 
     if (req.method === "POST" && url === "/logout") {
-        const done = () => json(res, 200, { ok: true });
         try {
             if (sock) sock.logout();
         } catch (err) {
@@ -421,7 +413,7 @@ const server = http.createServer((req, res) => {
         clearSessionFiles();
         starting = false;
         setTimeout(start, 1500);
-        return done();
+        return json(res, 200, { ok: true });
     }
 
     return json(res, 404, { ok: false, error: "not found" });
