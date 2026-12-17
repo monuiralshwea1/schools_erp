@@ -8,3 +8,4 @@ __pycache__
 # WhatsApp bridge: session data and packages must never be committed
 schools_erp/whatsapp_bridge/data/
 schools_erp/whatsapp_bridge/node_modules/
+schools_erp/whatsapp_bridge/.bridge.pid

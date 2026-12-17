@@ -5,7 +5,7 @@
 (الأصول تُخدَم بترويسة max-age=43200).
 """
 
-ASSET_VERSION = "20261205a"
+ASSET_VERSION = "20261217a"
 
 
 def asset(path: str) -> str:

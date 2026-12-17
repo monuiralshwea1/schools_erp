@@ -21,14 +21,20 @@ import fs from "fs";
 import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
+import { webcrypto } from "crypto";
 
 import QRCode from "qrcode";
-import makeWASocket, {
+
+// Node 18 لا يعرّف globalThis.crypto افتراضياً، وBaileys 7 يحتاجه فور تحميله.
+if (!globalThis.crypto) globalThis.crypto = webcrypto;
+
+const {
+    default: makeWASocket,
     useMultiFileAuthState,
     fetchLatestBaileysVersion,
     DisconnectReason,
     Browsers
-} from "@whiskeysockets/baileys";
+} = await import("@whiskeysockets/baileys");
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.WA_BRIDGE_PORT || 3100);
@@ -72,15 +78,19 @@ let saveTimer = null;
 const sentStore = new Map();
 const SENT_LIMIT = 400;
 
+function remember(map, limit, key, value) {
+    map.set(key, value);
+    while (map.size > limit) {
+        const first = map.keys().next();
+        if (first.done) break;
+        map.delete(first.value);
+    }
+}
+
 function rememberSent(message) {
     const id = message && message.key && message.key.id;
     if (!id) return;
-    sentStore.set(String(id), message);
-    while (sentStore.size > SENT_LIMIT) {
-        const first = sentStore.keys().next();
-        if (first.done) break;
-        sentStore.delete(first.value);
-    }
+    remember(sentStore, SENT_LIMIT, String(id), message);
 }
 
 async function serveRetry(key) {
@@ -123,11 +133,8 @@ function rememberReceipt(id, patch) {
     if (!id) return;
     const key = String(id);
     const current = receipts.get(key) || { id: key, status: "", updatedAt: "" };
-    receipts.set(key, Object.assign({}, current, patch, { updatedAt: new Date().toISOString() }));
-    if (receipts.size > RECEIPT_LIMIT) {
-        const first = receipts.keys().next();
-        if (!first.done) receipts.delete(first.value);
-    }
+    remember(receipts, RECEIPT_LIMIT, key,
+        Object.assign({}, current, patch, { updatedAt: new Date().toISOString() }));
     persistReceipts();
 }
 
@@ -402,7 +409,7 @@ const server = http.createServer((req, res) => {
 
     if (req.method === "POST" && url === "/logout") {
         try {
-            if (sock) sock.logout();
+            if (sock) sock.logout().catch(() => {});
         } catch (err) {
             /* لا شيء */
         }

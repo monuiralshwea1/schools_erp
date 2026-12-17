@@ -56,7 +56,7 @@
             notify.timer = window.setTimeout(function () { box.className = "msg"; }, 7000);
         }
 
-        function call(method, args, done) {
+        function call(method, args, done, failed) {
             var options = {
                 method: "POST",
                 credentials: "same-origin",
@@ -71,11 +71,15 @@
                     if (!out.ok || (out.data && out.data.exc)) {
                         var message = (out.data && out.data._server_messages) || "تعذر تنفيذ الطلب";
                         notify(String(message).replace(/[\[\]"]/g, " "), "err");
+                        if (failed) failed();
                         return;
                     }
                     done(out.data.message || {});
                 })
-                .catch(function () { notify("تعذر الاتصال بالخادم", "err"); });
+                .catch(function () {
+                    notify("تعذر الاتصال بالخادم", "err");
+                    if (failed) failed();
+                });
         }
 
         function options(select, rows, first) {
@@ -451,15 +455,47 @@
             });
         }
 
+        function waitBridge(button, tries) {
+            window.clearTimeout(waitBridge.timer);
+            waitBridge.timer = window.setTimeout(function () {
+                call("bridge_status", {}, function (data) {
+                    if (data.online) {
+                        button.disabled = false;
+                        notify(data.message || "الوسيط يعمل", "ok");
+                        load();
+                        return;
+                    }
+                    if (!data.starting || tries >= 120) {
+                        button.disabled = false;
+                        notify(data.message || "تعذر تشغيل الوسيط", "err");
+                        load();
+                        return;
+                    }
+                    notify(data.message || "جارٍ تشغيل الوسيط المحلي…", "ok");
+                    waitBridge(button, tries + 1);
+                }, function () {
+                    window.clearTimeout(waitBridge.timer);
+                    button.disabled = false;
+                });
+            }, 2500);
+        }
+
         function startBridge() {
             var button = $("bridgeStartBtn");
             if (!button || button.disabled) return;
+            window.clearTimeout(waitBridge.timer);
             button.disabled = true;
             notify("جارٍ تشغيل الوسيط المحلي…", "ok");
             call("start_bridge", {}, function (data) {
-                button.disabled = false;
                 notify(data.message || (data.ok ? "الوسيط يعمل" : "تعذر تشغيل الوسيط"), data.ok ? "ok" : "err");
+                if (data.ok && !data.online) {
+                    waitBridge(button, 0);
+                    return;
+                }
+                button.disabled = false;
                 load();
+            }, function () {
+                button.disabled = false;
             });
         }
 

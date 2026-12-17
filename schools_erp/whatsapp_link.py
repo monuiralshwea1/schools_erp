@@ -15,14 +15,13 @@
 from __future__ import annotations
 
 import base64
+import glob
 import os
 import shlex
 import shutil
 import subprocess
 import time
-from datetime import date, timedelta
 from io import BytesIO
-from urllib.parse import quote
 
 import frappe
 import requests
@@ -181,27 +180,33 @@ def _qr_data_uri(text: str) -> str:
 BRIDGE_DEFAULT = "http://127.0.0.1:3100"
 BRIDGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "whatsapp_bridge")
 BRIDGE_LOG = "/tmp/wa_bridge.log"
-BRIDGE_DEPS = ("qrcode", "@whiskeysockets/baileys")
-NODE_CANDIDATES = (
-    "/home/newsmart/.nvm/versions/node/v24.19.0/bin/node",
-    "/usr/local/bin/node",
-    "/usr/bin/node",
-)
+BRIDGE_PID_FILE = os.path.join(BRIDGE_DIR, ".bridge.pid")
+BRIDGE_DEPS = ("qrcode", "@whiskeysockets/baileys", "baileys-core", "libsignal", "ws", "pino")
+NODE_NVM_DIRS = ("/home/newsmart/.nvm/versions/node", os.path.expanduser("~/.nvm/versions/node"))
+NODE_CANDIDATES = ("/usr/local/bin/node", "/usr/bin/node")
+MIN_NODE_MAJOR = 18
+
+
+def _nvm_node() -> str:
+    """أحدث نسخة Node مثبتة عبر nvm (تُرتَّب رقماً لا نصاً حتى يسبق v24 نسخة v9)."""
+    found = []
+    for folder in NODE_NVM_DIRS:
+        found += glob.glob(os.path.join(folder, "*", "bin", "node"))
+    if not found:
+        return ""
+
+    def version(path):
+        name = os.path.basename(os.path.dirname(os.path.dirname(path))).lstrip("v")
+        return tuple(int(part) if part.isdigit() else 0 for part in name.split("."))
+
+    return max(found, key=version)
 
 
 def _node_bin() -> str:
-    """مسار Node.js لتشغيل الوسيط (يجرّب nvm ثم PATH)."""
-    for candidate in NODE_CANDIDATES:
-        if os.path.exists(candidate):
+    """مسار Node.js لتشغيل الوسيط: nvm ثم مسارات النظام ثم PATH."""
+    for candidate in (_nvm_node(),) + NODE_CANDIDATES:
+        if candidate and os.path.exists(candidate):
             return candidate
-    try:
-        import glob
-
-        found = sorted(glob.glob(os.path.expanduser("~/.nvm/versions/node/*/bin/node")))
-        if found:
-            return found[-1]
-    except Exception:  # noqa: BLE001
-        pass
     return shutil.which("node") or ""
 
 
@@ -216,9 +221,71 @@ def _npm_bin(node: str = "") -> str:
 
 
 def _bridge_deps_ok() -> bool:
-    """هل حزم الوسيط مثبتة؟ node_modules لا يُرفع إلى المستودع."""
+    """هل حزم الوسيط مثبتة فعلاً؟ node_modules لا يُرفع إلى المستودع."""
     root = os.path.join(BRIDGE_DIR, "node_modules")
-    return all(os.path.isdir(os.path.join(root, *dep.split("/"))) for dep in BRIDGE_DEPS)
+    return all(os.path.isfile(os.path.join(root, *dep.split("/"), "package.json"))
+               for dep in BRIDGE_DEPS)
+
+
+def _node_major(node: str) -> int:
+    """إصدار Node الرئيسي (0 إن تعذر تشغيله)."""
+    try:
+        text = subprocess.check_output([node, "-v"], stderr=subprocess.DEVNULL, timeout=5)
+        return int(text.decode("utf-8", "replace").strip().lstrip("v").split(".")[0])
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def _pid_alive(pid: int) -> bool:
+    """هل العملية حية؟ (تجاهل عملية الزومبي التي لم يجمعها الخادم بعد)."""
+    if pid <= 0:
+        return False
+    try:
+        with open("/proc/%d/stat" % pid, "r") as fh:
+            fields = fh.read().split()
+        if len(fields) > 2 and fields[2] == "Z":
+            return False
+    except FileNotFoundError:
+        if os.path.isdir("/proc"):
+            return False
+    except Exception:  # noqa: BLE001 - نظام بلا /proc
+        pass
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _bridge_pid() -> int:
+    """رقم عملية الوسيط/التثبيت الجارية التي بدأها الزر، أو 0."""
+    try:
+        with open(BRIDGE_PID_FILE, "r") as fh:
+            pid = int(fh.read().strip() or "0")
+    except Exception:  # noqa: BLE001
+        return 0
+    return pid if _pid_alive(pid) else 0
+
+
+def _bridge_response(status) -> dict:
+    """استجابة موحدة من حالة وسيط متصل عبر HTTP."""
+    linked = bool(status.get("connected") or status.get("linked"))
+    user = str(status.get("user") or "")
+    message = (("شُغّل الوسيط وواتساب مربوط" + ((" بالرقم " + user) if user else ""))
+               if linked else "الوسيط يعمل — امسح رمز QR لربط واتساب")
+    return {"ok": True, "online": True, "linked": linked, "user": user, "message": message}
+
+
+def _bridge_pending(installing: bool) -> dict:
+    return {"ok": True, "online": False, "starting": True, "installing": installing,
+            "message": ("جارٍ تثبيت حزم الوسيط… قد يستغرق دقيقتين ثم يعمل ويعرض رمز QR"
+                        if installing else "جارٍ تشغيل الوسيط المحلي…")}
+
+
+def _bridge_failed() -> dict:
+    tail = _bridge_log_tail(6)
+    message = ("تعذر تشغيل الوسيط: " + tail) if tail else "لم يستجب الوسيط؛ راجع السجل %s" % BRIDGE_LOG
+    return {"ok": False, "online": False, "starting": False, "message": message}
 
 
 def _bridge_log_tail(lines: int = 10) -> str:
@@ -913,40 +980,51 @@ def refresh_qr():
 
 @frappe.whitelist()
 def start_bridge():
-    """يشغّل وسيط الواتساب المحلي على الخادم إن لم يكن يعمل."""
+    """يشغّل وسيط واتساب المحلي من الواجهة: يثبّت الحزم إن لزم ثم يبدأ الوسيط."""
     _require_manager()
-    settings = _settings(_state())
+    state = _state()
+    settings = _settings(state)
+    if str(settings.get("whatsappMode") or "") != "bridge":
+        # الضغط على زر الوسيط يعني اختياره، فيظهر رمز QR فور جهوزه.
+        state.setdefault("settings", {})["whatsappMode"] = "bridge"
+        store.save(state)
     status = _bridge_get(settings, "/status", timeout=3.0)
     if status is not None:
-        return {"ok": True, "started": False, "online": True,
-                "linked": bool(status.get("connected") or status.get("linked")),
-                "user": str(status.get("user") or ""),
-                "message": "الوسيط يعمل بالفعل على %s" % _bridge_base(settings)}
+        return _bridge_response(status)
+
+    installing = not _bridge_deps_ok()
+    if _bridge_pid():
+        return _bridge_pending(installing)
 
     node = _node_bin()
     if not node:
         return {"ok": False, "online": False,
                 "message": "لم يُعثر على Node.js على الخادم؛ ثبّته أو شغّل الوسيط يدوياً"}
+    if _node_major(node) < MIN_NODE_MAJOR:
+        return {"ok": False, "online": False,
+                "message": "إصدار Node.js على الخادم أقل من 18؛ ثبّت Node.js 18 أو أحدث"}
     entry = os.path.join(BRIDGE_DIR, "server.js")
     if not os.path.exists(entry):
         return {"ok": False, "online": False, "message": "ملف الوسيط غير موجود: %s" % entry}
 
     # على سيرفر جديد لا يوجد node_modules: نثبّت الحزم مرة واحدة ثم نبدأ الوسيط.
-    installing = not _bridge_deps_ok()
-    command = "exec %s server.js" % shlex.quote(node)
+    node_dir = os.path.dirname(node)
+    command = "export PATH=%s:$PATH" % shlex.quote(node_dir)
     if installing:
         npm = _npm_bin(node)
         if not npm:
             return {"ok": False, "message": "حزم الوسيط غير مثبتة ولم يُعثر على npm؛ "
                                             "ثبّت npm أو انسخ مجلد node_modules من سيرفر يعمل"}
-        command = "%s install --omit=dev --no-audit --no-fund && exec %s server.js" % (
-            shlex.quote(npm), shlex.quote(node))
+        # --ignore-scripts يتجاوز فحص preinstall في Baileys الذي يرفض Node 18؛
+        # الوسيط نفسه يضيف بديل globalThis.crypto الناقص في Node 18.
+        command += " && %s install --omit=dev --no-audit --no-fund --ignore-scripts" % shlex.quote(npm)
+    command += " && exec %s server.js" % shlex.quote(node)
 
     try:
         with open(BRIDGE_LOG, "ab") as log:
             log.write(("\n=== %s | %s\n" % (frappe.utils.now(), command)).encode("utf-8"))
             log.flush()
-            subprocess.Popen(
+            proc = subprocess.Popen(
                 ["bash", "-lc", command],
                 cwd=BRIDGE_DIR,
                 stdin=subprocess.DEVNULL,
@@ -954,6 +1032,8 @@ def start_bridge():
                 stderr=log,
                 start_new_session=True,
             )
+        with open(BRIDGE_PID_FILE, "w") as fh:
+            fh.write(str(proc.pid))
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "online": False, "message": "تعذر تشغيل الوسيط: %s" % exc}
 
@@ -961,21 +1041,24 @@ def start_bridge():
     for _ in range(8 if installing else 25):
         time.sleep(1.0)
         status = _bridge_get(settings, "/status", timeout=2.0)
-        if status is None:
-            continue
-        linked = bool(status.get("connected") or status.get("linked"))
-        user = str(status.get("user") or "")
-        return {"ok": True, "started": True, "online": True, "linked": linked, "user": user,
-                "message": ("شُغّل الوسيط وواتساب مربوط" + ((" بالرقم " + user) if user else ""))
-                           if linked else "الوسيط يعمل — امسح رمز QR لربط واتساب"}
+        if status is not None:
+            return _bridge_response(status)
+        if not _bridge_pid():
+            return _bridge_failed()
+    return _bridge_pending(installing) if _bridge_pid() else _bridge_failed()
 
-    tail = _bridge_log_tail(6)
-    failed_install = any(mark in tail for mark in ("ERR!", "npm error", "npm ERR"))
-    if installing and not failed_install:
-        return {"ok": True, "started": True, "online": False, "installing": True,
-                "message": "بدأ تثبيت حزم الوسيط لأول مرة؛ قد يستغرق دقيقتين ثم يبدأ ويعرض رمز QR"}
-    return {"ok": False, "online": False, "installing": installing,
-            "message": ("لم يستجب الوسيط: " + tail) if tail else "لم يستجب الوسيط؛ راجع السجل %s" % BRIDGE_LOG}
+
+@frappe.whitelist()
+def bridge_status():
+    """حالة تشغيل الوسيط لمتابعة زر التشغيل أثناء التثبيت أو الإقلاع."""
+    _require_manager()
+    settings = _settings(_state())
+    status = _bridge_get(settings, "/status", timeout=2.0)
+    if status is not None:
+        return _bridge_response(status)
+    if _bridge_pid():
+        return _bridge_pending(not _bridge_deps_ok())
+    return _bridge_failed()
 
 
 @frappe.whitelist()

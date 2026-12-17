@@ -10,11 +10,26 @@
 - الجلسة تُحفظ في مجلد `data/`، فتبقى الرسائل تعمل بعد إعادة تشغيل الخادم.
 
 ## التشغيل
+من الواجهة: `/app/whatsapp-link` ← «▶️ تشغيل الوسيط المحلي».
+
+الزر يثبّت الحزم تلقائياً عند أول تشغيل على سيرفر جديد (`npm install`) ثم يبدأ
+الوسيط. لا تحتاج إلى تنفيذ أي أمر يدوياً. إن فشل التشغيل تظهر آخر أسطر
+`/tmp/wa_bridge.log` في رسالة الخطأ.
+
+المتطلبات: Node.js 18 أو أحدث، واتصال بمكتبة npm عند أول تثبيت.
+النسخة: Baileys 7.2.1 (تدعم معرّفات LID الحالية في واتساب). يعمل الوسيط
+على Node 18 رغم أن Baileys يطلب Node 20: ملف `.npmrc` هنا يجعل `npm install`
+يتجاوز سكربت الفحص، و`server.js` يضيف `globalThis.crypto` الناقص في Node 18.
+
+التشغيل اليدوي:
 ```bash
 cd /home/newsmart/frappe-bench2/apps/schools_erp/schools_erp/whatsapp_bridge
 npm install
 nohup node server.js > /tmp/wa_bridge.log 2>&1 &
 ```
+
+مجلد `node_modules` لا يُرفع إلى المستودع، فيجب أن يتصل الخادم بمكتبة npm
+عند أول تشغيل (أو انسخ `node_modules` من سيرفر يعمل).
 
 المنفذ الافتراضي: `127.0.0.1:3100` (يمكن تغييره بـ `WA_BRIDGE_PORT`).
 
